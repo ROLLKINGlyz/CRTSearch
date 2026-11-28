@@ -1,0 +1,9 @@
+{
+  "version": "20261201.1",
+  "assets": {
+    "network": "network_data.js",
+    "history": "history.js",
+    "construction": "construction-stations.js",
+    "futurePlans": "future-plans.js"
+  }
+}
