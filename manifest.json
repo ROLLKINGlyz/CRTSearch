@@ -4,6 +4,7 @@
     "network": "network_data.js",
     "history": "history.js",
     "construction": "construction-stations.js",
+    "construction": "construction-overall.js"
     "futurePlans": "future-plans.js"
   }
 }
