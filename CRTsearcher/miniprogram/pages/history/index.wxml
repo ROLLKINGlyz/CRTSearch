@@ -1,0 +1,43 @@
+<view class="page">
+  <scroll-view scroll-x class="chips" show-scrollbar="{{false}}">
+    <view
+      wx:for="{{tabs}}"
+      wx:key="id"
+      class="chip {{activeTab === item.id ? 'active' : ''}}"
+      data-id="{{item.id}}"
+      bindtap="switchTab"
+      style="{{activeTab === item.id ? 'background:' + item.color + ';color:#fff;' : ''}}"
+    >{{item.name}}</view>
+  </scroll-view>
+
+  <view class="summary" wx:if="{{activeTab === 'all' && groups.length}}">
+    <text class="muted">{{lineCount}} 条线路 · {{segCount}} 条记录</text>
+  </view>
+
+  <view wx:if="{{!groups.length}}" class="empty">暂无数据</view>
+
+  <view wx:for="{{groups}}" wx:key="lineId" wx:for-item="line" class="card">
+    <view class="line-head">
+      <view class="dot" style="background:{{line.color}}"></view>
+      <view class="line-name">{{line.lineName}}</view>
+      <text class="model-chip {{line.modelPending ? 'pending' : ''}}">{{line.model}}</text>
+      <text class="tag">{{line.count}} 项</text>
+    </view>
+
+    <view wx:for="{{line.phases}}" wx:key="phase" wx:for-item="ph" class="phase">
+      <view class="phase-title">
+        <text class="phase-name">{{ph.phase}}</text>
+        <text class="phase-count">{{ph.items.length}}</text>
+      </view>
+
+      <view wx:for="{{ph.items}}" wx:key="_key" wx:for-item="it" class="seg">
+        <view class="seg-head">
+          <text class="seg-title">{{it.title}}</text>
+          <text class="days">{{it.days}} 天</text>
+        </view>
+        <view class="seg-dates">{{it.dates}}</view>
+        <view wx:if="{{it.remark}}" class="seg-remark">{{it.remark}}</view>
+      </view>
+    </view>
+  </view>
+</view>

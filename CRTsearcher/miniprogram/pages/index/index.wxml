@@ -1,0 +1,44 @@
+<view class="page">
+  <view class="card row">
+    <view>
+      <view class="tier-title">当前档位：{{tierLabel}}</view>
+      <view class="muted" wx:if="{{expireText}}">有效期至 {{expireText}}</view>
+      <view class="muted" wx:else>部分高级功能需粉丝解锁</view>
+    </view>
+    <button class="btn tier-btn" bindtap="goRecharge">粉丝解锁</button>
+  </view>
+
+  <view class="grid">
+    <view
+      wx:for="{{modules}}"
+      wx:key="id"
+      class="module-card {{item.locked ? 'locked' : ''}}"
+      data-page="{{item.page}}"
+      data-locked="{{item.locked}}"
+      data-coming="{{item.comingSoon}}"
+      bindtap="goModule"
+    >
+      <view class="module-icon">{{item.icon}}</view>
+      <view class="module-name">{{item.name}}</view>
+      <view class="module-desc">{{item.desc}}</view>
+      <view class="module-foot">
+        <text class="tag">{{item.tierName}}</text>
+        <text wx:if="{{item.locked}}" class="lock">🔒 未解锁</text>
+        <text wx:elif="{{item.comingSoon}}" class="lock">即将开放</text>
+        <text wx:else class="open">已开放</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty" wx:if="{{!modules.length}}">加载中…（若长时间空白请看控制台报错）</view>
+
+  <!-- 关于作者：长条小卡片 -->
+  <view class="about-bar" bindtap="goAbout">
+    <view class="about-avatar">👤</view>
+    <view class="about-text">
+      <view class="about-title">关于作者 · 反馈建议</view>
+      <view class="about-desc">联系方式、二维码与数据说明</view>
+    </view>
+    <view class="about-arrow">›</view>
+  </view>
+</view>

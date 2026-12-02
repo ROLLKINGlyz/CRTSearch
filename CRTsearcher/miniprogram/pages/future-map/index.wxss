@@ -1,0 +1,229 @@
+.map-page {
+  padding: 0;
+  height: 100vh;
+  overflow: hidden;
+  background: #fbfcfe;
+}
+
+/* 地图铺满整屏，线路条和按钮浮在上面 */
+.map-main {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  background: #fbfcfe;
+}
+
+.canvas-wrap { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
+.canvas { width: 100%; height: 100%; background: #fbfcfe; display: block; }
+
+/* 面板打开时把原生画布整块移出屏幕（原生组件层级最高，只能这样避让） */
+.canvas-wrap.parked {
+  position: fixed;
+  left: -3000px;
+  top: 0;
+  right: auto;
+  bottom: auto;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+}
+
+.canvas-error { text-align: center; color: #e4002b; font-size: 12px; padding: 12px 16px; }
+
+/* 画布快照：普通 image 组件，层级可被遮罩和面板盖住 */
+.snapshot-bg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  -webkit-filter: blur(3px);
+  filter: blur(3px);
+  -webkit-transform: scale(1.04);
+  transform: scale(1.04);
+  background: #fbfcfe;
+}
+
+/* 左侧线路条：透明底，直接浮在地图上 */
+.rail {
+  position: absolute;
+  left: 6px;
+  top: 80px;
+  width: 46px;
+  z-index: 5;
+}
+
+.line-rail {
+  /* 一屏约 10 条线路（26px 高 + 上下各 4px = 34px），其余向下滑动 */
+  height: 340px;
+}
+
+.rail-item {
+  margin: 4px 3px;
+  height: 26px;
+  line-height: 24px;
+  text-align: center;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  font-size: 11px;
+  font-weight: 600;
+  /* 亚克力：半透明毛玻璃 + 内高光 + 外投影 */
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.64));
+  -webkit-backdrop-filter: blur(12px) saturate(180%);
+  backdrop-filter: blur(12px) saturate(180%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 2px 8px rgba(20, 26, 38, 0.14);
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+/* 右下角缩放按钮 */
+.zooms {
+  position: absolute;
+  right: 10px;
+  bottom: 100px;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+}
+.zoom-btn {
+  width: 34px;
+  height: 34px;
+  line-height: 32px;
+  text-align: center;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.66));
+  -webkit-backdrop-filter: blur(12px) saturate(180%);
+  backdrop-filter: blur(12px) saturate(180%);
+  color: #1f2329;
+  font-size: 15px;
+  box-sizing: border-box;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 2px 10px rgba(20, 26, 38, 0.16);
+  margin-top: 8px;
+}
+.zoom-btn.small { font-size: 10px; }
+
+/* 图层开关（刷蓝 / 未开通） */
+.zoom-btn.toggle {
+  width: 44px;
+  font-size: 10px;
+  font-weight: 600;
+}
+.zoom-btn.on {
+  background: linear-gradient(135deg, #2f7fd4, #0057b6);
+  border-color: #0057b6;
+  color: #ffffff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 2px 10px rgba(0, 87, 182, 0.35);
+}
+
+/* 背景遮罩：轻微模糊 + 渐显动画 */
+.modal-mask {
+  position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(20, 26, 38, 0.22);
+  -webkit-backdrop-filter: blur(1.5px);
+  backdrop-filter: blur(1.5px);
+  z-index: 9998;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.26s ease;
+}
+.modal-mask.show { opacity: 1; pointer-events: auto; }
+
+/* 底部面板：不透明、最高半个屏幕、可下拉 */
+.bottom-panel {
+  position: fixed; left: 0; right: 0; bottom: 0;
+  background: #ffffff;
+  border-radius: 16px 16px 0 0;
+  box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.12);
+  z-index: 9999;
+  padding: 0 20px calc(16px + env(safe-area-inset-bottom));
+  transform: translateY(100%);
+  transition: transform 0.28s cubic-bezier(0.22, 0.61, 0.36, 1);
+  box-sizing: border-box;
+  max-height: 50vh;
+}
+.bottom-panel.dragging { transition: none; }
+
+/* 顶部拉动条 */
+.drag-head {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 10px 0 4px;
+  margin: 0 -20px;
+}
+.drag-bar {
+  width: 38px;
+  height: 4px;
+  border-radius: 2px;
+  background: #d8dde5;
+}
+
+.panel-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.station-title { font-size: 20px; font-weight: 700; color: #1f2329; }
+.type-badge { font-size: 10px; padding: 1px 6px; border-radius: 4px; margin-left: 6px; vertical-align: middle; }
+.type-c { background: #fff1d6; color: #b76e00; }
+.type-h { background: #e6f0fb; color: #0057b7; }
+.type-f { background: #eef2f7; color: #4a5568; }
+.close-btn { font-size: 13px; color: #8a919f; padding: 4px; }
+
+/* 线路标签：颜色由 WXML 内联 style 提供（各线路标志色） */
+.panel-lines { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.line-tag {
+  font-size: 11px;
+  color: #ffffff;
+  padding: 3px 9px;
+  border-radius: 10px;
+  background: #8a919f;
+  line-height: 1.4;
+}
+
+/* 面板内部可滚动区域 */
+.panel-body { overflow: hidden; }
+
+.panel-section { margin-bottom: 12px; background: #f8f9fb; border-radius: 10px; padding: 12px; }
+.section-title { font-size: 14px; font-weight: 600; color: #1f2329; margin-bottom: 10px; display: flex; align-items: center; }
+.fans-badge { font-size: 9px; background: linear-gradient(135deg, #f2a900, #ff9500); color: #fff; padding: 1px 4px; border-radius: 4px; margin-left: 6px; }
+.fansplus-badge { font-size: 9px; background: linear-gradient(135deg, #8a75d1, #5f259f); color: #fff; padding: 1px 4px; border-radius: 4px; margin-left: 6px; }
+
+/* 档位锁定提示 */
+.locked-hint {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12px;
+  color: #8a919f;
+  background: #fff;
+  border: 1px dashed #e2e7ef;
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+.locked-arrow { color: #0057b7; font-weight: 600; flex-shrink: 0; }
+
+.prog-card { padding: 4px 0; }
+.prog-head { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 6px; }
+.prog-status { font-weight: 600; color: #0057b7; }
+.prog-pct { font-weight: 700; color: #0057b7; }
+.prog-bar { height: 6px; background: #eef2f7; border-radius: 3px; overflow: hidden; margin-bottom: 6px; }
+.prog-fill { height: 100%; background: #0057b7; border-radius: 3px; }
+.prog-remark { font-size: 11px; color: #b76e00; margin-top: 4px; }
+.empty-text { font-size: 12px; color: #8a919f; font-style: italic; line-height: 1.5; }
+
+/* 公交换乘 */
+.bus-stop { padding: 8px 0; border-top: 1px dashed #e9edf3; }
+.bus-stop:first-of-type { border-top: none; padding-top: 0; }
+.bus-stop-head { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; }
+.bus-stop-name { font-size: 13px; font-weight: 600; color: #1f2329; }
+.bus-remark { font-size: 10px; color: #b76e00; }
+.bus-routes { display: flex; flex-wrap: wrap; gap: 6px; }
+.bus-route {
+  font-size: 11px;
+  color: #0057b7;
+  background: #eef4fd;
+  border-radius: 4px;
+  padding: 2px 7px;
+  line-height: 1.4;
+}
+.panel-foot { height: 8px; }

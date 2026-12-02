@@ -1,0 +1,52 @@
+cq-rail-query/                          ← 微信开发者工具"打开项目"选这一层
+├── project.config.json                 # 项目配置（关键：miniprogramRoot / cloudfunctionRoot）
+├── project.private.config.json         # 个人调试配置（不提交 Git）
+├── .gitignore
+├── .vscode/
+│   └── settings.json                   # VS Code 文件识别
+├── package.json                        # miniprogram-ci 依赖
+├── upload.js                           # CI 上传脚本
+├── tools/
+│   ├── slim-network.js                 # 精简 4.0 线网 JSON
+│   └── csv2json.js                     # 官方站距 CSV → JSON
+├── cloudfunctions/                     # 云函数（不在 miniprogram 内）
+│   ├── createOrder/
+│   │   ├── index.js
+│   │   └── package.json
+│   ├── payCallback/
+│   │   ├── index.js
+│   │   └── package.json
+│   └── getUserTier/
+│       ├── index.js
+│       └── package.json
+└── miniprogram/                        # 小程序代码根
+    ├── app.js
+    ├── app.json
+    ├── app.wxss
+    ├── sitemap.json
+    ├── config/
+    │   ├── modules.js                  # 模块注册表
+    │   └── tiers.js                    # 套餐 + 等级 + 叠加规则
+    ├── core/
+    │   ├── distance.js                 # 站距适配器（官方优先，坐标兜底）
+    │   ├── fare.js                     # 票价计算
+    │   ├── tier.js                     # 订阅权限
+    │   ├── pay.js                      # 支付适配器（mock / cloud）
+    │   └── map-engine.js               # 线网图 Canvas 渲染
+    ├── data/
+    │   ├── network.json                # 精简后的线网图（由脚本生成）
+    │   ├── network.raw.json            # 你提供的 4.0 原文件（不打包）
+    │   ├── station-distances.json      # 官方站距（初始空，导入后覆盖）
+    │   └── construction.json           # 在建线路数据（示例，可迁云）
+    ├── assets/
+    │   └── author-qrcode.png           # 作者二维码
+    ├── pages/
+    │   ├── index/                      # 首页：模块入口 + 挡位状态
+    │   ├── construction/               # 在建线路
+    │   ├── flow/                       # 实时客流（预留接口）
+    │   ├── future-map/                 # 远期线网图
+    │   ├── fare/                       # 票价查询
+    │   ├── recharge/                   # 订阅充值
+    │   └── about/                      # 关于作者 / 二维码
+    └── components/
+        └── station-detail/             # 站点详情弹层

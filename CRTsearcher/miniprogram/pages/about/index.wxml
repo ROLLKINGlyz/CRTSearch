@@ -1,0 +1,71 @@
+<view class="page">
+  <view class="card author">
+    <view class="avatar">🚈</view>
+    <view class="nickname">{{nickname}}</view>
+    <view class="muted desc">{{desc}}</view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">作者信息</view>
+    <!-- ★ 双图容器 -->
+    <view class="qrcode-container">
+      <view 
+        class="qrcode-item" 
+        wx:for="{{qrcodes}}" 
+        wx:key="url" 
+        data-index="{{index}}" 
+        bindtap="previewQrcode"
+      >
+        <image 
+          class="qrcode-img" 
+          src="{{item.url}}" 
+          mode="widthFix" 
+          show-menu-by-longpress 
+        />
+        <view class="qrcode-label">{{item.label}}</view>
+      </view>
+    </view>
+    <view class="muted tip">点击放大 · 长按二维码可保存或识别</view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">反馈与建议</view>
+    <view class="muted line">· 功能需求、数据纠错、商务合作，均可通过二维码联系</view>
+    <view class="muted line">· 若二维码失效，请在小程序内留言，我们会尽快更新</view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">数据同步</view>
+    <view class="sync-row">
+      <text class="sync-label">服务器版本</text>
+      <text class="sync-value">{{sync.remoteVersion}}</text>
+    </view>
+    <view class="sync-row">
+      <text class="sync-label">本机版本</text>
+      <text class="sync-value">{{sync.localVersion}}</text>
+    </view>
+    <view class="sync-row">
+      <text class="sync-label">上次同步</text>
+      <text class="sync-value">{{sync.lastSync}}</text>
+    </view>
+
+    <view class="sync-keys">
+      <view wx:for="{{sync.items}}" wx:key="key" class="sync-key {{item.has ? 'ok' : 'miss'}}">
+        <text class="sync-key-name">{{item.name}}</text>
+        <text class="sync-key-state">{{item.has ? item.sizeText : '未缓存'}}</text>
+      </view>
+    </view>
+
+    <button class="btn sync-btn" loading="{{sync.busy}}" bindtap="doSync">立即同步</button>
+    <view class="muted tip">同步只更新本机缓存，退出页面重新进入即可看到新数据</view>
+  </view>
+
+  <view class="card credit-card">
+    <view class="card-title">参考资料</view>
+    <view class="credit-text">@周自彡珩 @安小飞 @一起向未来 等</view>
+    <view class="muted credit-tip">在建、远期与工期数据参考以上作者及公开资料整理</view>
+    <view class="muted credit-tip">本工具数据仅供参考，最终以重庆轨道交通官方发布为准</view>
+  </view>
+
+  <view class="footer muted">Version {{appVersion || '1.0.0'}}</view>
+</view>

@@ -1,0 +1,50 @@
+<view class="page recharge-page">
+  <view class="card hero">
+    <view class="hero-title">粉丝解锁</view>
+    <view class="hero-sub">当前状态：{{tierLabel}}</view>
+    <view class="hero-expire">有效期至：{{expireText}}</view>
+    <view wx:if="{{pendingText}}" class="hero-pending">已登记：{{pendingText}}</view>
+    <view wx:if="{{payMode === 'mock'}}" class="mock-tip">开发模式 · 仅支持内置测试码</view>
+
+    <view class="code-box">
+      <input
+        class="code-input"
+        value="{{code}}"
+        placeholder="输入解锁码"
+        placeholder-class="code-ph"
+        confirm-type="done"
+        bindinput="onInput"
+        bindconfirm="submit"
+      />
+      <view class="paste" bindtap="pasteCode">粘贴</view>
+    </view>
+
+    <button class="btn submit-btn" loading="{{redeeming}}" bindtap="submit">
+      {{redeeming ? '解锁中…' : '立即解锁'}}
+    </button>
+
+    <view wx:if="{{demoCodes.length}}" class="demo">
+      测试码：{{demoCodes}}
+    </view>
+  </view>
+
+  <view class="card section">
+    <view class="section-title">粉丝解锁功能</view>
+    <view wx:for="{{cards}}" wx:key="id" class="plan {{item.tier === 2 ? 'highlight' : ''}}">
+      <view class="plan-top">
+        <view class="plan-left">
+          <view class="plan-name">{{item.name}}</view>
+        </view>
+      </view>
+
+      <view class="modules">
+        <text wx:for="{{item.moduleNames}}" wx:key="*this" wx:for-item="m" class="module-tag">+ {{m}}</text>
+        <text wx:if="{{!item.moduleNames.length}}" class="module-tag">+ 全部功能已开放</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="card hint">
+    <view class="hint-line">高级功能只向粉丝群体开放，兑换码由作者发放</view>
+  </view>
+</view>

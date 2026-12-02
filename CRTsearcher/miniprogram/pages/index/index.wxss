@@ -1,0 +1,62 @@
+.tier-title { font-size: 16px; font-weight: 600; margin-bottom: 4px; }
+.grid { display: flex; flex-wrap: wrap; justify-content: space-between; }
+.module-card {
+  width: 48%;
+  background: #fff;
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 12px;
+  box-sizing: border-box;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+.module-card.locked { opacity: 0.6; }
+.module-icon { font-size: 26px; }
+.module-name { font-size: 15px; font-weight: 600; margin: 8px 0 4px; }
+.module-desc { font-size: 12px; color: #8a919f; line-height: 1.5; min-height: 36px; }
+.module-foot { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; }
+.lock { font-size: 11px; color: #b76e00; }
+.open { font-size: 11px; color: #0a7f3f; }
+
+/* 关于作者：长条小卡片 */
+.about-bar {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin: 4px 0 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+.about-bar:active { background: #f7f8fa; }
+.about-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 17px;
+  background: #f1f4f9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+  margin-right: 12px;
+  flex-shrink: 0;
+}
+.about-text { flex: 1; min-width: 0; }
+.about-title { font-size: 14px; font-weight: 600; color: #1f2329; }
+.about-desc { font-size: 11px; color: #8a919f; margin-top: 2px; }
+.about-arrow { font-size: 20px; color: #c4c9d2; margin-left: 8px; }
+
+.footer { text-align: center; padding: 16px 0 32px; }
+
+/* 首页兑换按钮：flex 居中，避免默认行高导致文字偏上 */
+.tier-btn {
+  flex-shrink: 0;
+  height: 30px;
+  padding: 0 16px !important;
+  line-height: 1 !important;
+  font-size: 13px;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  border-radius: 15px;
+}
+.tier-btn::after { border: none; }

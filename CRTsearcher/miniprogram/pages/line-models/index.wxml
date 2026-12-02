@@ -1,0 +1,36 @@
+<view class="page">
+  <view class="card intro">
+    <view class="intro-title">线路车型一览</view>
+    <view class="intro-desc">共 {{total}} 条线路，按运营状态分组。标志色取自重庆轨道交通线路识别色标准。</view>
+  </view>
+
+  <view wx:if="{{!groups.length}}" class="empty">车型数据加载失败，请查看控制台</view>
+
+  <view wx:for="{{groups}}" wx:key="status" wx:for-item="group" class="card">
+    <view class="group-head">
+      <text class="group-title">{{group.status}}</text>
+      <text class="group-count">{{group.rows.length}} 条</text>
+    </view>
+
+    <view wx:for="{{group.rows}}" wx:key="id" wx:for-item="row" class="row">
+      <view class="color-bar" style="background:{{row.color}}"></view>
+
+      <view class="row-main">
+        <view class="row-top">
+          <text class="row-name">{{row.name}}</text>
+          <text class="model-chip {{row.pending ? 'pending' : ''}}">{{row.model}}</text>
+        </view>
+
+        <view class="row-meta">
+          <text class="meta">{{row.formation}}</text>
+          <text class="meta">最高 {{row.speed}}</text>
+          <text class="meta" wx:if="{{row.maker}}">{{row.maker}}</text>
+        </view>
+
+        <view class="row-note" wx:if="{{row.note}}">{{row.note}}</view>
+
+        <view class="row-pantone">{{row.pantone}}</view>
+      </view>
+    </view>
+  </view>
+</view>

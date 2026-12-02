@@ -1,0 +1,89 @@
+/* 输入框组 */
+.input-group {
+  position: relative; /* 让下拉列表相对它定位 */
+  display: flex;
+  align-items: center;
+  padding: 14px 0;
+  border-bottom: 1px solid #f0f2f5;
+}
+
+.label { 
+  color: #8a919f; 
+  font-size: 13px; 
+  width: 50px; 
+  flex-shrink: 0; 
+}
+
+.search-input {
+  flex: 1;
+  font-size: 15px;
+  font-weight: 500;
+  color: #1f2329;
+  height: 24px;
+}
+
+/* 下拉列表 */
+.dropdown {
+  position: absolute;
+  top: 50px;
+  left: 0;
+  right: 0;
+  max-height: 240px;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+  border: 1px solid #eef0f4;
+  z-index: 100;
+}
+
+.dropdown-item {
+  padding: 12px 16px;
+  font-size: 14px;
+  color: #1f2329;
+  border-bottom: 1px solid #f8f9fb;
+}
+.dropdown-item:last-child {
+  border-bottom: none;
+}
+.dropdown-item.active {
+  background: #e6f0fb;
+  color: #0057b7;
+  font-weight: 600;
+}
+
+.dropdown-empty {
+  padding: 16px;
+  text-align: center;
+  color: #8a919f;
+  font-size: 13px;
+}
+
+/* 交换按钮 */
+.swap { 
+  text-align: center; 
+  color: #0057b7; 
+  padding: 8px 0; 
+  font-size: 13px; 
+  cursor: pointer;
+}
+
+/* 结果展示 */
+.result { 
+  text-align: center; 
+  padding: 24px 14px; 
+}
+.fare { 
+  font-size: 44px; 
+  font-weight: 700; 
+  color: #0057b7; 
+  line-height: 1; 
+}
+.unit { 
+  font-size: 16px; 
+  font-weight: 400; 
+  margin-left: 4px; 
+}
+/* 计费路径 */
+.route { margin-top: 12px; padding-top: 10px; border-top: 1px dashed #eef0f4; }
+.route-title { font-size: 12px; color: #8a919f; margin-bottom: 6px; }
+.route-text { font-size: 13px; color: #1f2329; line-height: 1.8; }

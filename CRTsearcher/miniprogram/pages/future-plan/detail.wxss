@@ -1,0 +1,116 @@
+/* 详情页卡片容器 */
+.card {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 16px;
+  margin: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+/* 顶部标题栏 */
+.header { 
+  display: flex; 
+  align-items: center; 
+  gap: 8px; 
+  margin-bottom: 16px; 
+  padding-bottom: 12px; 
+  border-bottom: 1px solid #eef0f4; 
+}
+.dot { 
+  width: 12px; 
+  height: 12px; 
+  border-radius: 6px; 
+  flex-shrink: 0;
+}
+.title { 
+  font-size: 17px; 
+  font-weight: 600; 
+  color: #1f2329;
+  flex: 1;
+}
+
+/* 车型标签 */
+.model-chip {
+  font-size: 10px;
+  line-height: 1;
+  padding: 4px 6px;
+  border-radius: 4px;
+  background: #e6f0fb;
+  color: #0057b7;
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+.model-chip.pending { background: #f0f0f0; color: #8a919f; }
+
+/* 项目列表 */
+.plan-item { 
+  padding: 14px 0; 
+  border-bottom: 1px dashed #eef0f4; 
+}
+.plan-item:last-child { 
+  border-bottom: none; 
+  padding-bottom: 0;
+}
+
+.item-head { 
+  display: flex; 
+  align-items: center; 
+  gap: 8px; 
+  margin-bottom: 10px; 
+}
+.range { 
+  font-size: 15px; 
+  font-weight: 600; 
+  color: #0057b7; 
+  flex: 1; 
+}
+
+/* ★ 终极修复：绝对居中 */
+.tag { 
+  font-size: 10px; 
+  padding: 0 6px; 
+  border-radius: 4px; 
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 18px;
+  line-height: 1;
+  box-sizing: border-box;
+}
+.tag-sec { background: #e6f0fb; color: #0057b7; }
+.tag-stn { background: #fff1d6; color: #b76e00; }
+
+/* 数据信息行 */
+.info-row { 
+  display: flex; 
+  flex-wrap: wrap; 
+  align-items: center; 
+  margin-bottom: 8px; 
+  font-size: 13px; 
+}
+.info-row:last-child { margin-bottom: 0; }
+.label { color: #8a919f; width: 70px; flex-shrink: 0; }
+.value { color: #1f2329; flex: 1; }
+
+/* ★ 修复：红字改为柔和的深橙色 */
+.highlight { font-weight: 600; color: #d97706; }
+
+/* ★ 终极修复：概率绝对居中 */
+.prob { 
+  margin-left: 8px; 
+  font-size: 10px; 
+  border-radius: 4px; 
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 18px;
+  padding: 0 6px;
+  line-height: 1;
+  box-sizing: border-box;
+}
+.prob-high { background: #fff1d6; color: #b76e00; }
+.prob-mid { background: #e6f0fb; color: #0057b7; }
+.prob-low { background: #f0f0f0; color: #8a919f; }
+
+/* ★ 修复：备注去掉斜体 */
+.remark { color: #b76e00; font-style: normal; }

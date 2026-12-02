@@ -1,0 +1,23 @@
+<view class="page">
+  <view class="card">
+    <view class="row">
+      <text class="title">实时客流</text>
+      <text class="tag">{{sourceLabel}}</text>
+    </view>
+    <view class="muted" style="margin-top:6px;">更新时间：{{updatedAt || '—'}}（数据仅供参考）</view>
+  </view>
+
+  <view class="card">
+    <view class="flow-head">
+      <text class="col-name">车站</text>
+      <text class="col">进站</text>
+      <text class="col">出站</text>
+    </view>
+    <view wx:for="{{stations}}" wx:key="name" class="flow-row">
+      <text class="col-name">{{item.name}}</text>
+      <text class="col in">{{item.in}}</text>
+      <text class="col out">{{item.out}}</text>
+    </view>
+    <view wx:if="{{!stations.length}}" class="empty">暂无数据</view>
+  </view>
+</view>

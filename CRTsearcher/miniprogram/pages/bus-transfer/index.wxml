@@ -1,0 +1,72 @@
+<view class="page">
+  <!-- 未解锁：fans+ -->
+  <block wx:if="{{locked}}">
+    <view class="card lock-card">
+      <view class="lock-icon">🚌</view>
+      <view class="lock-title">公交换乘信息</view>
+      <view class="lock-desc">地铁站周边可换乘的公交站与线路（fans+ 粉丝解锁）。</view>
+      <button class="btn lock-btn" bindtap="goRecharge">查看解锁方式</button>
+    </view>
+  </block>
+
+  <block wx:else>
+    <view class="card intro">
+      <view class="intro-row">
+        <text class="intro-title">公交换乘信息</text>
+        <text class="muted">{{updatedAt}}</text>
+      </view>
+      <view class="intro-desc">
+        {{stationCount}} 个地铁站 · {{stopCount}} 个公交站 · {{routeCount}} 条线路
+      </view>
+    </view>
+
+    <view class="card search-card">
+      <view class="search-box">
+        <text class="search-icon">🔍</text>
+        <input
+          class="search-input"
+          value="{{keyword}}"
+          placeholder="搜索地铁站名或公交线路号"
+          confirm-type="search"
+          bindinput="onInput"
+        />
+        <text wx:if="{{keyword}}" class="search-clear" bindtap="clearKeyword">✕</text>
+      </view>
+    </view>
+
+    <scroll-view scroll-x class="chips" show-scrollbar="{{false}}">
+      <view
+        wx:for="{{lineTabs}}"
+        wx:key="id"
+        class="chip {{activeLine === item.id ? 'active' : ''}}"
+        data-id="{{item.id}}"
+        bindtap="selectLine"
+        style="{{activeLine === item.id ? 'background:' + item.color + ';color:#fff;' : ''}}"
+      >{{item.name}}</view>
+    </scroll-view>
+
+    <view wx:if="{{!hasData}}" class="empty">暂无公交换乘数据</view>
+    <view wx:elif="{{!list.length}}" class="empty">没有匹配的站点或线路</view>
+
+    <view wx:for="{{list}}" wx:key="station" wx:for-item="line" class="card">
+      <view class="line-head">
+        <view class="dot" style="background:{{line.color}}"></view>
+        <view class="station-name">{{line.station}}</view>
+        <text class="line-chip" style="color:{{line.color}}">{{line.lineName}}</text>
+        <text class="tag">{{line.stopTotal}} 个公交站</text>
+      </view>
+
+      <view wx:for="{{line.stops}}" wx:key="_key" wx:for-item="st" class="stop">
+        <view class="stop-head">
+          <text class="stop-name">{{st.stop}}</text>
+          <text class="stop-remark" wx:if="{{st.remark}}">{{st.remark}}</text>
+        </view>
+        <view class="routes">
+          <text wx:for="{{st.routes}}" wx:key="*this" wx:for-item="r" class="route">{{r}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="foot-note muted">公交线路以最近一次更新为准，更多线路数据陆续补充</view>
+  </block>
+</view>
