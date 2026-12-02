@@ -40,6 +40,7 @@ Page({
           model: m.model || '待定',
           pending: !m.model || m.model === '待定',
           formation: m.formation || '—',
+          serviceType: m.serviceType || '',
           speed: m.speed ? m.speed + ' km/h' : '—',
           maker: m.maker || '',
           note: m.note || '',

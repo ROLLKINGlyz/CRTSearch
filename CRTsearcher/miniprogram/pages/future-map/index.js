@@ -49,6 +49,8 @@ function hexToRgba(hex, alpha) {
 
 Page({
   data: {
+    // 期次前缀（显示在概率前面），可改「第五期建设」「第六期建设」
+    probPrefix: '第五期建设',
     lineOptions: [],
     activeKey: 'all',
     detailVisible: false,

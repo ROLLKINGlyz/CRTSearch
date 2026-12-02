@@ -227,3 +227,45 @@
   line-height: 1.4;
 }
 .panel-foot { height: 8px; }
+
+/* 远期规划：期次与概率（与远期页风格一致） */
+.plan-timeline {
+  margin-top: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #d97706;
+  line-height: 1.6;
+}
+.plan-prob-row {
+  display: flex;
+  margin-top: 6px;
+}
+.prob {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 20px;
+  padding: 0 7px;
+  border-radius: 6px;
+  font-size: 10px;
+  line-height: 1;
+  box-sizing: border-box;
+  white-space: nowrap;
+}
+.prob-high { background: #fff1d6; color: #b76e00; }
+.prob-mid { background: #e6f0fb; color: #0057b7; }
+.prob-low { background: #eef2f7; color: #4a5568; }
+.prob-none { background: #ffffff; color: #b9bfc9; border: 1px solid #e6e8eb; }
+.plan-source {
+  margin-top: 4px;
+  font-size: 12px;
+  color: #8a919f;
+  line-height: 1.6;
+}
+.plan-remark {
+  margin-top: 4px;
+  font-size: 11px;
+  color: #8a919f;
+  line-height: 1.6;
+  word-break: break-word;
+}
