@@ -20,6 +20,7 @@ Page({
   data: {
     tabs: [{ id: 'all', name: '全部线路', color: '#333' }],
     activeTab: 'all',
+    keyword: '',
     groups: [],
     lineCount: 0,
     segCount: 0,
@@ -75,14 +76,29 @@ Page({
     this.render(id)
   },
 
+  onKeywordInput(e) {
+    this.setData({ keyword: e.detail.value })
+    this.render(this.data.activeTab)
+  },
+
+  clearKeyword() {
+    this.setData({ keyword: '' })
+    this.render(this.data.activeTab)
+  },
+
   render(id) {
     const all = this.historyLines || []
     const picked = id === 'all' ? all : all.filter((l) => l.id === id)
-    // 总览页只显示期次分组；点进单条线路才展开「站点」明细
-    const withStations = id !== 'all'
+    const kw = String(this.data.keyword || '').trim()
+    // 总览页只显示期次分组；点进单条线路或搜索时才展开「站点」明细
+    const withStations = id !== 'all' || !!kw
 
     const groups = picked.map((line) => {
-      const items = line.items || []
+      const items = (line.items || []).filter((it) => {
+        if (!kw) return true
+        const hay = [it.section, it.station, it.name, it.remark].filter(Boolean).join(' ')
+        return hay.indexOf(kw) >= 0
+      })
       const phaseOrder = []
       const phaseMap = {}
       const stations = []
@@ -128,10 +144,12 @@ Page({
       }
     })
 
+    const visible = groups.filter((g) => g.phases.some((ph) => ph.items.length > 0))
+
     this.setData({
-      groups,
-      lineCount: groups.length,
-      segCount: groups.reduce((n, g) => n + g.count, 0),
+      groups: visible,
+      lineCount: visible.length,
+      segCount: visible.reduce((n, g) => n + g.count, 0),
     })
   },
 })

@@ -3,11 +3,11 @@ module.exports = {
   "note": "在建线路预测开通时间一览表（26.11.12 更新）。formation=编组，mileage=里程，speed=设计时速。11 个在建段合计 172.63km。",
   "lines": [
     {
-      "id": "cq24",
-      "name": "24号线",
-      "color": "#D4A149",
+      "id": "cq7",
+      "name": "7号线",
+      "color": "#008E97",
       "phases": [
-        { "phase": "一期", "scope": "鹿角北至广阳湾", "status": "联调联试", "expected": "2027年6月18日", "formation": "3/6AS", "mileage": "18.82km", "speed": "100km/h", "remark": "计划 27 年春节后试运行；全自动" }
+        { "phase": "一期", "scope": "科学城至金凤", "status": "土建进行中", "expected": "2028年6月30日", "formation": "6AS", "mileage": "27.8km", "speed": "100km/h", "remark": "" }
       ]
     },
     {
@@ -35,12 +35,11 @@ module.exports = {
       ]
     },
     {
-      "id": "cq27",
-      "name": "27号线",
-      "color": "#0057B6",
+      "id": "cq17",
+      "name": "17号线",
+      "color": "#9D5CC0",
       "phases": [
-        { "phase": "首通段", "scope": "璧山至石桥铺", "status": "联调联试", "expected": "2027年12月30日", "formation": "6D", "mileage": "29.28km", "speed": "140km/h", "remark": "已联调联试" },
-        { "phase": "后通段", "scope": "石桥铺至惠民", "status": "盾构", "expected": "2028年6月30日", "formation": "6D", "mileage": "26.72km", "speed": "140km/h", "remark": "涉铁段缓慢；重庆站甩站" }
+        { "phase": "一期", "scope": "大学城至石家院子", "status": "土建进行中", "expected": "2028年6月30日", "formation": "4/6AS", "mileage": "13.89km", "speed": "100km/h", "remark": "车站 7/10，盾构区间已全线洞通，预计年底土建完成" }
       ]
     },
     {
@@ -52,19 +51,20 @@ module.exports = {
       ]
     },
     {
-      "id": "cq17",
-      "name": "17号线",
-      "color": "#9D5CC0",
+      "id": "cq24",
+      "name": "24号线",
+      "color": "#D4A149",
       "phases": [
-        { "phase": "一期", "scope": "大学城至石家院子", "status": "土建进行中", "expected": "2028年6月30日", "formation": "4/6AS", "mileage": "13.89km", "speed": "100km/h", "remark": "车站 7/10，盾构区间已全线洞通" }
+        { "phase": "一期", "scope": "鹿角北至广阳湾", "status": "联调联试", "expected": "2027年6月18日", "formation": "3/6AS", "mileage": "18.82km", "speed": "100km/h", "remark": "计划 27 年春节后试运行；全自动" }
       ]
     },
     {
-      "id": "cq7",
-      "name": "7号线",
-      "color": "#008E97",
+      "id": "cq27",
+      "name": "27号线",
+      "color": "#0057B6",
       "phases": [
-        { "phase": "一期", "scope": "科学城至金凤", "status": "土建进行中", "expected": "2028年6月30日", "formation": "6AS", "mileage": "27.8km", "speed": "100km/h", "remark": "" }
+        { "phase": "首通段", "scope": "璧山至石桥铺", "status": "联调联试", "expected": "2027年12月30日", "formation": "6D", "mileage": "29.28km", "speed": "140km/h", "remark": "已联调联试" },
+        { "phase": "后通段", "scope": "石桥铺至惠民", "status": "盾构", "expected": "2028年6月30日", "formation": "6D", "mileage": "26.72km", "speed": "140km/h", "remark": "涉铁段缓慢；重庆站甩站" }
       ]
     },
     {

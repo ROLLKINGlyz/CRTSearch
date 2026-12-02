@@ -1,4 +1,18 @@
 <view class="page">
+  <view class="card search-card">
+    <view class="search-box">
+      <text class="search-icon">🔍</text>
+      <input
+        class="search-input"
+        value="{{keyword}}"
+        placeholder="搜索线路、期次、区间或站点"
+        confirm-type="search"
+        bindinput="onKeywordInput"
+      />
+      <text wx:if="{{keyword}}" class="search-clear" bindtap="clearKeyword">✕</text>
+    </view>
+  </view>
+
   <scroll-view scroll-x class="chips" show-scrollbar="{{false}}">
     <view
       wx:for="{{tabs}}"
@@ -14,7 +28,7 @@
     <text class="muted">{{lineCount}} 条线路 · {{segCount}} 条记录</text>
   </view>
 
-  <view wx:if="{{!groups.length}}" class="empty">暂无数据</view>
+  <view wx:if="{{!groups.length}}" class="empty">{{keyword ? '没有匹配的记录' : '暂无数据'}}</view>
 
   <view wx:for="{{groups}}" wx:key="lineId" wx:for-item="line" class="card">
     <view class="line-head">

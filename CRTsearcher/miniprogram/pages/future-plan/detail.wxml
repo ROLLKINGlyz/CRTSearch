@@ -2,32 +2,70 @@
   <view class="card">
     <view class="header">
       <view class="dot" style="background:{{color}}"></view>
-      <text class="title">{{lineName}} 站点及区间详情</text>
-      <text class="model-chip {{modelPending ? 'pending' : ''}}">{{model}}</text>
+      <text class="title">{{lineName}} 规划详情</text>
+      <text class="model-chip" style="{{modelChipStyle}}">{{model}}</text>
     </view>
 
-    <view wx:for="{{items}}" wx:key="index" class="plan-item">
-      <view class="item-head">
-        <text class="range">{{item.range}}</text>
-        <text class="tag {{item.type === 'section' ? 'tag-sec' : 'tag-stn'}}">
-          {{item.type === 'section' ? '区间' : '站点'}}
-        </text>
-      </view>
-      <view class="info-row">
-        <text class="label">规划时序：</text>
-        <text class="value highlight">{{item.timeline}}</text>
-        <view wx:if="{{item.probability}}" class="prob {{item.probability === '较大' ? 'prob-high' : (item.probability === '适中' || item.probability === '中等' ? 'prob-mid' : 'prob-low')}}">
-          {{probPrefix}}概率{{item.probability}}
+    <view class="tl">
+      <view wx:for="{{groups}}" wx:key="index" wx:for-item="g" class="tl-group">
+        <!-- 区间节点 -->
+        <view wx:if="{{g.section}}" class="tl-node">
+          <view class="tl-rail">
+            <view class="tl-dot" style="background:{{color}}"></view>
+            <view class="tl-line"></view>
+          </view>
+          <view class="tl-body">
+            <view class="tl-head">
+              <text class="tl-name">{{g.section.range}}</text>
+              <text class="tag tag-sec">区间</text>
+            </view>
+
+            <view class="tl-prob-row" wx:if="{{g.section.probability}}">
+              <text
+                class="prob {{g.section.probability === '较大' ? 'prob-high' : (g.section.probability === '适中' || g.section.probability === '中等' ? 'prob-mid' : (g.section.probability === '较小' ? 'prob-low' : 'prob-none'))}}"
+              >{{probPrefix}}概率{{g.section.probability}}</text>
+            </view>
+
+            <view class="tl-meta" wx:if="{{g.section.timeline}}">
+              <text class="meta-label">时序</text>
+              <text class="highlight">{{g.section.timeline}}</text>
+            </view>
+            <view class="tl-meta" wx:if="{{g.section.source}}">
+              <text class="meta-label">出处</text>
+              <text class="meta-value">{{g.section.source}}</text>
+            </view>
+            <view class="tl-remark" wx:if="{{g.section.remark}}">{{g.section.remark}}</view>
+          </view>
+        </view>
+
+        <!-- 区间下的站点 -->
+        <view wx:for="{{g.stations}}" wx:key="range" wx:for-item="st" class="tl-station">
+          <view class="tl-rail">
+            <view class="tl-dot small" style="border-color:{{color}}"></view>
+            <view class="tl-line"></view>
+          </view>
+          <view class="tl-body">
+            <view class="tl-head">
+              <text class="tl-name station">{{st.range}}</text>
+              <text class="tag tag-stn">站点</text>
+            </view>
+
+            <view class="tl-prob-row" wx:if="{{st.probability}}">
+              <text
+                class="prob {{st.probability === '较大' ? 'prob-high' : (st.probability === '适中' || st.probability === '中等' ? 'prob-mid' : (st.probability === '较小' ? 'prob-low' : 'prob-none'))}}"
+              >{{probPrefix}}概率{{st.probability}}</text>
+            </view>
+
+            <view class="tl-meta" wx:if="{{st.timeline}}">
+              <text class="meta-label">时序</text>
+              <text class="highlight">{{st.timeline}}</text>
+            </view>
+            <view class="tl-remark" wx:if="{{st.remark}}">{{st.remark}}</view>
+          </view>
         </view>
       </view>
-      <view class="info-row" wx:if="{{item.source}}">
-        <text class="label">规划出处：</text>
-        <text class="value">{{item.source}}</text>
-      </view>
-      <view class="info-row" wx:if="{{item.remark}}">
-        <text class="label">详情备注：</text>
-        <text class="value remark">{{item.remark}}</text>
-      </view>
     </view>
+
+    <view wx:if="{{!groups.length}}" class="muted" style="text-align:center;padding:24px 0;">该线路暂无远期规划明细</view>
   </view>
 </view>

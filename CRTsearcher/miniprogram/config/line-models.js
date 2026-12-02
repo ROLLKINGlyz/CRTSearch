@@ -110,7 +110,8 @@ const MODELS = {
   },
   cq14: { model: '待定', formation: '', speed: '', status: '规划中', maker: '', note: '远期规划线路' },
   cq15: {
-    model: '市域D型车（全自动城轨快线）',
+    model: '市域D型车（全自动）',
+    serviceType: '快线',
     formation: '6编车',
     speed: '140',
     status: '在建',
@@ -142,7 +143,8 @@ const MODELS = {
     note: '市域快线标准建设，采用 As 型车；北延段富华路至小什字在建',
   },
   cq19: {
-    model: '市域D型车（全自动城轨快线）',
+    model: '市域D型车（全自动）',
+    serviceType: '快线',
     formation: '',
     speed: '',
     status: '规划中',
@@ -150,7 +152,8 @@ const MODELS = {
     note: '快线制式，市域 D 型车全自动',
   },
   cq20: {
-    model: '市域D型车（全自动城轨快线）',
+    model: '市域D型车（全自动）',
+    serviceType: '快线',
     formation: '',
     speed: '',
     status: '规划中',
@@ -177,7 +180,8 @@ const MODELS = {
   },
   cq25: { model: '待定', formation: '', speed: '', status: '规划中', maker: '', note: '远期规划线路' },
   cq26: {
-    model: '市域D型车（全自动城轨快线）',
+    model: '市域D型车（全自动）',
+    serviceType: '快线',
     formation: '',
     speed: '',
     status: '规划中',
@@ -185,7 +189,8 @@ const MODELS = {
     note: '快线制式；江北机场站由 15 号线代建站台',
   },
   cq27: {
-    model: '市域D型车（全自动城轨快线）',
+    model: '市域D型车（全自动）',
+    serviceType: '快线',
     formation: '6编车',
     speed: '140',
     status: '在建',
@@ -193,7 +198,8 @@ const MODELS = {
     note: '车体宽 3.3m，GoA4 全自动，最大爬坡 50‰',
   },
   cq28: {
-    model: '市域D型车（全自动城轨快线）',
+    model: '市域D型车（全自动）',
+    serviceType: '快线',
     formation: '',
     speed: '',
     status: '规划中',
@@ -202,6 +208,7 @@ const MODELS = {
   },
   cq29: {
     model: '市域D型车（全自动）',
+    serviceType: '普线',
     formation: '',
     speed: '',
     status: '规划中',
@@ -210,6 +217,7 @@ const MODELS = {
   },
   jiangtiao: {
     model: '双流制As型地铁',
+    serviceType: '快线',
     formation: '6编车',
     speed: '120',
     status: '运营中',
@@ -217,15 +225,17 @@ const MODELS = {
     note: '双流制受电，可与 5 号线贯通运营；快线中唯一非 D 型车',
   },
   bitong: {
-    model: '市域D型车（全自动城轨快线）',
+    model: '市域D型车（全自动）',
+    serviceType: '快线',
     formation: '4编车',
     speed: '140',
     status: '运营中',
     maker: '',
-    note: '已开通；重庆首次采用市域 D 型车，4 编车，双流制',
+    note: '已开通；重庆首次采用市域 D 型车，4 编车',
   },
   yongchuan: {
-    model: '市域D型车（全自动城轨快线）',
+    model: '市域D型车（全自动）',
+    serviceType: '快线',
     formation: '4编车',
     speed: '140',
     status: '在建',
@@ -233,7 +243,8 @@ const MODELS = {
     note: '一期重庆西站至金凤西站已全面开工',
   },
   dazu: {
-    model: '市域D型车（全自动城轨快线）',
+    model: '市域D型车（全自动）',
+    serviceType: '快线',
     formation: '',
     speed: '',
     status: '规划中',
@@ -241,7 +252,8 @@ const MODELS = {
     note: '市郊铁路，市域 D 型车全自动',
   },
   nanchuan: {
-    model: '市域D型车（全自动城轨快线）',
+    model: '市域D型车（全自动）',
+    serviceType: '快线',
     formation: '',
     speed: '',
     status: '规划中',
@@ -249,7 +261,8 @@ const MODELS = {
     note: '市郊铁路，市域 D 型车全自动',
   },
   qiwan: {
-    model: '市域D型车（全自动城轨快线）',
+    model: '市域D型车（全自动）',
+    serviceType: '快线',
     formation: '',
     speed: '',
     status: '规划中',

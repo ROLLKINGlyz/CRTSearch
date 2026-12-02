@@ -24,6 +24,7 @@
         <view class="row-meta">
           <text class="meta">{{row.formation}}</text>
           <text class="meta">最高 {{row.speed}}</text>
+          <text class="meta" wx:if="{{row.serviceType}}">{{row.serviceType}}</text>
           <text class="meta" wx:if="{{row.maker}}">{{row.maker}}</text>
         </view>
 
