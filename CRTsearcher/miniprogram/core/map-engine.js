@@ -283,6 +283,26 @@ function draw(ctx, layout, opts = {}) {
     })
   })
 
+  // 联络线：灰色虚线（不参与线网统计）
+  const findStation = (name) => {
+    if (!name) return null
+    if (Array.isArray(layout.stations)) return layout.stations.find((s) => s && s.name === name) || null
+    return layout.stations[name] || null
+  }
+  ;(opts.links || []).forEach((lk) => {
+    const a = findStation(lk.from)
+    const b = findStation(lk.to)
+    if (!a || !b) return
+    ctx.save()
+    ctx.setLineDash([6, 5])
+    ctx.strokeStyle = '#a4aab4'
+    ctx.lineWidth = 2
+    ctx.beginPath()
+    ctx.moveTo(layout.tx(a.x), layout.ty(a.y))
+    ctx.lineTo(layout.tx(b.x), layout.ty(b.y))
+    ctx.stroke()
+    ctx.restore()
+  })
   const drawn = new Set()
   const closedDots = opts.closedDots || {}
   Object.values(layout.lines).forEach((line) => {

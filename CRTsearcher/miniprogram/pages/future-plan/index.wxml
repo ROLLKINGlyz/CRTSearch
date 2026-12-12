@@ -1,4 +1,18 @@
 <view class="page">
+  <view class="card search-card">
+    <view class="search-box">
+      <text class="search-icon">🔍</text>
+      <input
+        class="search-input"
+        value="{{keyword}}"
+        placeholder="搜索区间或站点名"
+        confirm-type="search"
+        bindinput="onKeywordInput"
+      />
+      <text wx:if="{{keyword}}" class="search-clear" bindtap="clearKeyword">✕</text>
+    </view>
+  </view>
+
   <scroll-view scroll-x class="chips" show-scrollbar="{{false}}">
     <view
       wx:for="{{tabs}}"
@@ -13,44 +27,38 @@
     <view wx:if="{{!displayLines.length}}" class="empty">该线路暂无远期详细信息</view>
 
     <view wx:for="{{displayLines}}" wx:key="id" wx:for-item="line" class="card line-card">
-      
       <view class="line-head">
         <view class="dot" style="background:{{line.color}}"></view>
         <view class="line-name">{{line.name}}</view>
-        <text class="model-chip {{line.modelPending ? 'pending' : ''}}">{{line.model}}</text>
-        <text class="tag tag-sec">区间总览</text>
+        <text class="model-chip" style="{{line.modelChipStyle}}">{{line.model}}</text>
       </view>
 
-      <!-- 区间数据 -->
       <block wx:if="{{line.sections.length > 0}}">
         <view wx:for="{{line.sections}}" wx:key="index" wx:for-item="plan" class="plan-item">
-          <view class="item-head">
-            <text class="range">{{plan.range}}</text>
+          <view class="plan-head">
+            <text class="plan-name">{{plan.range}}</text>
+            <text class="tag tag-sec">区间</text>
           </view>
-          <view class="info-row">
-            <text class="label">规划时序：</text>
-            <text class="value highlight">{{plan.timeline}}</text>
-            <view wx:if="{{plan.probability}}" class="prob {{plan.probability === '较大' ? 'prob-high' : (plan.probability === '适中' || plan.probability === '中等' ? 'prob-mid' : 'prob-low')}}">
-              {{probPrefix}}概率{{plan.probability}}
-            </view>
+
+          <view class="plan-prob-row" wx:if="{{plan.probability}}">
+            <text
+              class="prob {{plan.probability === '较大' ? 'prob-high' : (plan.probability === '适中' || plan.probability === '中等' ? 'prob-mid' : (plan.probability === '较小' ? 'prob-low' : 'prob-none'))}}"
+            >{{probPrefix}}概率{{plan.probability}}</text>
           </view>
+
           <view class="info-row" wx:if="{{plan.source}}">
-            <text class="label">规划出处：</text>
+            <text class="label">规划出处</text>
             <text class="value">{{plan.source}}</text>
           </view>
-          <view class="info-row" wx:if="{{plan.remark}}">
-            <text class="label">详情备注：</text>
-            <text class="value remark">{{plan.remark}}</text>
-          </view>
+
+          <view wx:if="{{plan.remark}}" class="item-remark">{{plan.remark}}</view>
         </view>
       </block>
       <view wx:else class="muted" style="font-size:13px; color:#8a919f;">暂无具体区间规划，请查看站点详情</view>
 
-      <!-- 跳转详情按钮 -->
       <view class="detail-btn" data-id="{{line.id}}" bindtap="goDetail">
         查看具体站点详情
       </view>
     </view>
-    
   </view>
 </view>

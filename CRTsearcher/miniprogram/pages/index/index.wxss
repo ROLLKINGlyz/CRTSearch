@@ -60,3 +60,38 @@
   border-radius: 15px;
 }
 .tier-btn::after { border: none; }
+
+/* 新版本提示弹窗 */
+.update-mask {
+  position: fixed;
+  left: 0; right: 0; top: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+.update-card {
+  width: 78%;
+  max-width: 340px;
+  background: #fff;
+  border-radius: 12px;
+  padding: 18px 16px 14px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+}
+.update-title { font-size: 16px; font-weight: 600; color: #1f2329; text-align: center; }
+.update-ver { margin-top: 4px; font-size: 12px; color: #8a919f; text-align: center; }
+.update-notes { margin-top: 12px; }
+.update-note { font-size: 13px; color: #4a5568; line-height: 1.7; }
+.update-actions { display: flex; gap: 10px; margin-top: 16px; }
+.update-btn {
+  flex: 1;
+  height: 36px;
+  border-radius: 18px;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.update-btn.ghost { background: #f1f4f9; color: #4a5568; }
+.update-btn.primary { background: #0057b7; color: #fff; font-weight: 600; }

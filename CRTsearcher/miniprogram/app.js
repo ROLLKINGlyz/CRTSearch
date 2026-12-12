@@ -18,10 +18,15 @@ App({
     // 先在 onLaunch 里用 remoteData.getAsset('network') 覆盖：优先远程缓存 → 包内兜底
     network: rawNetwork,
     ready: Promise.resolve(false),
+    // 新版本是否已下载完成、等待重启
+    pendingUpdate: false,
   },
 
   onLaunch() {
     console.log('[app] onLaunch 开始')
+
+    // 0. 新版本就绪检测（D4）
+    this.setupUpdateManager()
 
     // 1. 线网数据：优先远程缓存 → 包内兜底，并输出节点数便于排查
     try {
@@ -121,6 +126,36 @@ App({
     }
 
     console.log('[app] onLaunch 结束')
+  },
+
+  // 新版本下载完成后标记，由首页弹窗提示重启
+  setupUpdateManager() {
+    try {
+      const um = wx.getUpdateManager()
+      if (!um) return
+      this._updateManager = um
+      um.onUpdateReady(() => {
+        this.globalData.pendingUpdate = true
+        console.log('[app] 新版本已下载完成，等待用户重启')
+      })
+      um.onUpdateFailed(() => {
+        console.warn('[app] 新版本下载失败，下次启动会重试')
+      })
+    } catch (e) {
+      console.warn('[app] 更新管理器不可用', e)
+    }
+  },
+
+  applyUpdate() {
+    try {
+      if (this._updateManager) {
+        this._updateManager.applyUpdate()
+      } else {
+        wx.showToast({ title: '请手动关闭小程序后重新打开', icon: 'none' })
+      }
+    } catch (e) {
+      console.error('[app] applyUpdate 失败', e)
+    }
   },
 
   onError(err) {

@@ -37,7 +37,7 @@
 .line-head { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
 .dot { width: 10px; height: 10px; border-radius: 5px; flex-shrink: 0; }
 .station-name { font-size: 16px; font-weight: 600; color: #1f2329; }
-.line-chip { font-size: 11px; font-weight: 600; }
+.line-chip { font-size: 10px; font-weight: 600; color: #4a5568; background: #eef2f7; border-radius: 6px; padding: 2px 7px; flex-shrink: 0; }
 .tag {
   font-size: 10px;
   background: #eef2f7;

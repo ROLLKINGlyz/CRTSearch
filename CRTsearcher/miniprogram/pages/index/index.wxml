@@ -41,4 +41,19 @@
     </view>
     <view class="about-arrow">›</view>
   </view>
+
+  <!-- 新版本提示（D4） -->
+  <view wx:if="{{showUpdate}}" class="update-mask">
+    <view class="update-card">
+      <view class="update-title">新版本已就绪</view>
+      <view class="update-ver">版本 {{updateVersion}}</view>
+      <view class="update-notes">
+        <view wx:for="{{updateNotes}}" wx:key="*this" class="update-note">· {{item}}</view>
+      </view>
+      <view class="update-actions">
+        <view class="update-btn ghost" bindtap="closeUpdate">稍后</view>
+        <view class="update-btn primary" bindtap="restartApp">立即重启</view>
+      </view>
+    </view>
+  </view>
 </view>

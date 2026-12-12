@@ -13,6 +13,7 @@ const PERMANENT_EXPIRE = 4102444800000
 
 const PLANS = {
   promax_month: { tier: 2, days: 30, name: '月度 ProMax' },
+  pro_month: { tier: 1, days: 30, name: '月度 fans' },
   pro_quarter: { tier: 1, days: 90, name: '季度 Pro' },
   promax_quarter: { tier: 2, days: 90, name: '季度 ProMax' },
   promax_year: { tier: 2, days: 365, name: '年度 ProMax' },

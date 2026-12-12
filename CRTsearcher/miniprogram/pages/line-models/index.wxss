@@ -64,3 +64,9 @@
   color: #b9bfc9;
   margin-top: 5px;
 }
+.row-culture {
+  margin-top: 6px;
+  font-size: 12px;
+  color: #8a919f;
+  line-height: 1.6;
+}

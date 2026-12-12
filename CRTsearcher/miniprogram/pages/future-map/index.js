@@ -2,6 +2,7 @@ const engine = require('../../core/map-engine')
 const tier = require('../../core/tier')
 const { getAsset } = require('../../core/remote-data')
 const { colorOf, normalizeId } = require('../../config/lines')
+const { stageOf, stageRange, progressOf } = require('../../config/progress')
 
 function loadBusData() {
   // 优先用云端热更新的版本（getAsset 会先读缓存，没有再用包内数据）
@@ -47,8 +48,34 @@ function hexToRgba(hex, alpha) {
   return 'rgba(' + r + ',' + g + ',' + b + ',' + alpha + ')'
 }
 
+// 把工点条目换算成新版卡片需要的字段（阶段、折算进度、阶段内完成度）
+function withProgress(item) {
+  const stage = item.stage || stageOf(item.status)
+  const computed = progressOf(item.status, item.stagePercent, item.type)
+  const raw =
+    item.progress === undefined || item.progress === null || item.progress === ''
+      ? null
+      : Number(item.progress)
+  const pct = computed !== null ? computed : (raw === null || !isFinite(raw) ? null : raw)
+
+  let stagePct = null
+  const v = Number(item.stagePercent)
+  if (isFinite(v)) {
+    stagePct = Math.round(v > 1 ? v : v * 100)
+  } else {
+    const range = stageRange(stage, item.type)
+    // 固定值节点（洞通/轨通/电通/封顶…）没填百分比时视为已完成，其余按阶段中点 50%
+    if (range && range.from === range.to) stagePct = 100
+    else if (stage) stagePct = 50
+  }
+
+  return { stage, pct, stagePct }
+}
+
 Page({
   data: {
+    // 期次前缀（显示在概率前面），可改「第五期建设」「第六期建设」
+    probPrefix: '第五期建设',
     lineOptions: [],
     activeKey: 'all',
     detailVisible: false,
@@ -170,12 +197,24 @@ Page({
       offsetY: this.offsetY,
     })
     this.layout = layout
+
+    // 联络线（灰色虚线）：来自建设动态里独立的 link 组
+    const links = []
+    try {
+      const cons = getAssetSafe('construction') || { lines: [] }
+      const linkLine = (cons.lines || []).find((l) => l.id === 'link')
+      ;((linkLine && linkLine.items) || []).forEach((i) => {
+        if (i.from && i.to) links.push({ from: i.from, to: i.to })
+      })
+    } catch (e) {}
+
     engine.draw(this.ctx, layout, {
       activeLineId: this.activeLineId,
       blue: this.data.blueMode,
       markUnopened: this.data.unopenedMode,
       unopened: this.unopenedMap,
       closedDots: this.closedDots,
+      links,
     })
   },
 
@@ -532,7 +571,7 @@ Page({
           })
           if (item) {
             if (!progressInfos.some(p => p.lineName === displayName && p.name === item.name && p.remark === item.remark)) {
-              progressInfos.push({ lineName: displayName, color: lineColor, ...item })
+              progressInfos.push({ lineName: displayName, color: lineColor, ...item, ...withProgress(item) })
             }
             hasConstructionOrHistory = true
           }
@@ -570,6 +609,23 @@ Page({
             futureLines.push({ name: displayName, color: lineColor, planInfo: planItem })
           }
         }
+      }
+
+      // 3.5 联络线：独立成组，只在该站是联络线端点时显示（不计入线路统计）
+      const linkLine = (stationsData.lines || []).find((l) => l.id === 'link')
+      if (linkLine) {
+        ;(linkLine.items || []).forEach((i) => {
+          const a = String(i.from || '').replace('站', '').trim()
+          const b = String(i.to || '').replace('站', '').trim()
+          if (a !== sNameClean && b !== sNameClean) return
+          if (progressInfos.some((p) => p.name === i.name && p.lineName === '联络线')) return
+          progressInfos.push({
+            lineName: '联络线',
+            color: linkLine.color || '#7c3aed',
+            ...i,
+            ...withProgress(i),
+          })
+        })
       }
 
       // 4. 查公交换乘（fans+）

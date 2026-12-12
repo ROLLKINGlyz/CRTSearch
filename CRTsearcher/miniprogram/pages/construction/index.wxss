@@ -1,8 +1,23 @@
+/* 顶部 */
 .title { font-size: 16px; font-weight: 600; }
 .tabs { display: flex; padding: 6px; }
 .tab { flex: 1; text-align: center; padding: 10px 0; border-radius: 8px; font-size: 14px; color: #4a5568; }
 .tab.active { background: #0057b7; color: #fff; font-weight: 600; }
 
+/* 搜索框 */
+.search-card { padding: 10px 12px; margin-bottom: 10px; }
+.search-box {
+  display: flex;
+  align-items: center;
+  background: #f5f6f8;
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+.search-icon { font-size: 13px; margin-right: 6px; color: #8a919f; }
+.search-input { flex: 1; font-size: 13px; color: #1f2329; }
+.search-clear { font-size: 13px; color: #b9bfc9; padding: 0 4px; }
+
+/* 线路 chips */
 .chips { white-space: nowrap; padding: 10px 12px; background: #fff; border-bottom: 1px solid #eef0f4; margin-bottom: 12px; }
 .chip { display: inline-block; padding: 4px 12px; margin-right: 8px; border-radius: 14px; background: #eef2f7; color: #4a5568; font-size: 12px; }
 
@@ -16,6 +31,7 @@
 .section-title { font-size: 14px; font-weight: 600; color: #1f2329; }
 .section-count { font-size: 12px; color: #8a919f; }
 
+/* 线路卡片头 */
 .line-head { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
 .dot { width: 10px; height: 10px; border-radius: 5px; flex-shrink: 0; }
 .line-name { font-size: 16px; font-weight: 600; flex: 1; }
@@ -33,45 +49,114 @@
 }
 .model-chip.pending { background: #f0f0f0; color: #8a919f; }
 
-.item { padding: 10px 0; border-top: 1px solid #f0f2f5; }
-.item-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.item-no { font-size: 12px; color: #0057b7; font-weight: 600; min-width: 42px; }
-
-/* ★ 修复：强制单行内居中，不占多余空间 */
-.item-type { 
-  font-size: 10px; 
-  padding: 0 6px; 
+/* ===== 工点条目 ===== */
+.item-head { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.item-no { font-size: 12px; color: #0057b7; font-weight: 600; flex-shrink: 0; }
+.item-type {
+  font-size: 10px;
+  padding: 0 6px;
   height: 18px;
   line-height: 18px;
-  border-radius: 4px; 
-  background: #eef2f7; 
-  color: #4a5568; 
-  display: inline-block;
-  text-align: center;
+  border-radius: 6px;
+  background: #eef2f7;
+  color: #4a5568;
+  flex-shrink: 0;
   box-sizing: border-box;
 }
+.item-type.station { background: #fff1d6; color: #b76e00; }
 .item-type.section { background: #e6f0fb; color: #0057b7; }
 .item-type.channel { background: #f3e5f5; color: #9c27b0; }
+.item-type.depot { background: #e8f5e9; color: #2e7d32; }
 
-.item-name { font-size: 14px; flex: 1; }
-.item-status { font-size: 12px; font-weight: 600; }
+.item-name { font-size: 14px; color: #1f2329; flex: 1; min-width: 0; line-height: 1.5; }
+/* 区间字体略小于车站 */
+.item-name.section,
+.item-name.channel { font-size: 13px; color: #4a5568; }
 
-.progress { height: 6px; background: #eef2f7; border-radius: 3px; margin: 8px 0 4px; overflow: hidden; }
+.item-status { font-size: 11.5px; font-weight: 600; flex-shrink: 0; }
+
+/* 进度条 + 右侧总进度 */
+.progress-row { display: flex; align-items: center; gap: 8px; margin: 8px 0 4px; }
+.progress { height: 6px; background: #eef2f7; border-radius: 3px; overflow: hidden; flex: 1; }
 .bar { height: 100%; border-radius: 3px; }
-.item-foot { display: flex; align-items: center; flex-wrap: wrap; font-size: 11px; }
+.bar-pct { font-size: 11.5px; color: #1f2329; font-weight: 600; width: 38px; text-align: right; flex-shrink: 0; }
 
+/* 当前阶段进度 */
+.stage-line { display: flex; align-items: center; gap: 6px; margin: 2px 0 4px; font-size: 11.5px; }
+.stage-label { color: #8a919f; }
+.stage-value { color: #8a919f; font-weight: normal; }
+
+/* 左右线 */
+.sides { margin: 4px 0 2px; }
+.side-row { display: flex; align-items: center; gap: 4px; margin-top: 4px; }
+.side-label { font-size: 10px; color: #8a919f; flex-shrink: 0; line-height: 1; }
+.side-method {
+  font-size: 8px;
+  line-height: 1;
+  padding: 1px 4px;
+  border-radius: 3px;
+  background: #eef2f7;
+  color: #4a5568;
+  flex-shrink: 0;
+}
+.side-bar { flex: 1; height: 4px; background: #eef0f4; border-radius: 2px; overflow: hidden; }
+.side-fill { height: 100%; border-radius: 2px; }
+.side-pct { font-size: 10px; color: #8a919f; width: 32px; text-align: right; flex-shrink: 0; }
+.side-pct.done { color: #0a7f3f; font-weight: 600; }
+
+/* ===== 时间轴 ===== */
+.tl-entry { padding: 14px 0 10px; border-bottom: 1px solid #f5f7fa; }
+.tl-entry:last-child { border-bottom: none; padding-bottom: 0; }
+.tl-entry.stalled { background: #fffbe6; margin: 0 -8px; padding: 12px 8px 16px; border-radius: 6px; }
+
+.tl-item { display: flex; gap: 10px; }
+.tl-item.section { padding-left: 12px; }
+.tl-item.section .item-name { font-size: 12.5px; }
+.tl-item.channel .tl-rail { display: none; }
+.tl-item.station .item-head { gap: 6px; }
+
+.tl-rail { width: 14px; flex-shrink: 0; display: flex; flex-direction: column; align-items: center; }
+.tl-dot {
+  width: 12px; height: 12px; border-radius: 6px;
+  border: 2px solid #0057b7; box-sizing: border-box;
+  margin-top: 4px; flex-shrink: 0;
+}
+.tl-item.section .tl-dot,
+.tl-item.channel .tl-dot {
+  width: 10px; height: 10px; border-radius: 3px;
+  background: #fff !important; border-width: 2px;
+  margin-top: 6px;
+}
+.tl-line { width: 2px; background: #eef0f4; flex: 1 1 auto; min-height: 6px; }
+.tl-line.up { margin-bottom: 2px; }
+.tl-line.down { margin-top: 2px; }
+.tl-entry:first-child .tl-line.up { display: none; }
+.tl-entry:last-child .tl-line.down { display: none; }
+
+.tl-body { flex: 1; min-width: 0; }
+
+/* 备注：在时间轴外面，与正文左对齐 */
+.tl-remark-row {
+  margin-left: 24px;
+  margin-top: 2px;
+  font-size: 11px;
+  line-height: 1.5;
+  color: #b76e00;
+  word-break: break-word;
+}
+.tl-remark-row.flat { margin-left: 0; }
+
+/* ===== 整体进度 ===== */
 .phase { padding: 10px 0; border-top: 1px solid #f0f2f5; }
 .phase-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.phase-tag { 
-  font-size: 11px; 
-  padding: 0 6px; 
+.phase-tag {
+  font-size: 11px;
+  padding: 0 6px;
   height: 18px;
   line-height: 18px;
-  border-radius: 4px; 
-  background: #eef2f7; 
-  color: #4a5568; 
-  display: inline-block;
-  text-align: center;
+  border-radius: 4px;
+  background: #eef2f7;
+  color: #4a5568;
   box-sizing: border-box;
 }
 .phase-scope { font-size: 14px; flex: 1; }
@@ -86,15 +171,39 @@
   color: #4a5568;
   box-sizing: border-box;
 }
-/* 备注单独占一行，太长时按容器宽度换行，不再挤在进度右边 */
-.item-foot .remark {
-  flex: 0 0 100%;
-  margin-top: 6px;
-  color: #b76e00;
-  font-size: 11px;
-  line-height: 1.6;
-  word-break: break-word;
-  white-space: normal;
-}
-
 .remark { color: #b76e00; font-size: 11px; margin-top: 4px; line-height: 1.6; word-break: break-word; }
+
+/* 车辆段出入库线 */
+.depot-link { margin-top: 2px; font-size: 11px; color: #8a919f; line-height: 1.6; }
+
+/* ===== 车辆段（B5） ===== */
+.tl-item.depot { border-left: 3px solid #2e7d32; padding-left: 8px; margin-left: 2px; }
+.depot-station {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: #e8f5e9;
+  color: #2e7d32;
+  font-size: 10px;
+  line-height: 1.6;
+}
+.depot-note { margin-top: 4px; font-size: 10px; color: #b9bfc9; }
+
+.depot-row { padding: 10px 0; border-bottom: 1px solid #f5f7fa; }
+.depot-row:last-child { border-bottom: none; padding-bottom: 0; }
+.depot-head { display: flex; align-items: center; gap: 6px; }
+.depot-name { flex: 1; min-width: 0; font-size: 14px; font-weight: 600; color: #1f2329; }
+.depot-status { font-size: 11.5px; font-weight: 600; flex-shrink: 0; }
+.depot-pct { font-size: 11.5px; color: #1f2329; font-weight: 600; width: 40px; text-align: right; flex-shrink: 0; }
+.depot-line { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.depot-line-name { font-size: 12px; color: #8a919f; }
+.depot-chip {
+  font-size: 10px;
+  line-height: 1;
+  padding: 3px 6px;
+  border-radius: 4px;
+  background: #e8f5e9;
+  color: #2e7d32;
+}
+.depot-remark { margin-top: 6px; font-size: 11px; color: #b76e00; line-height: 1.6; }

@@ -7,7 +7,7 @@ const FAIL_COUNT_KEY = 'remote_fail_count'
 const CHECK_INTERVAL = 10 * 60 * 1000
 
 // 需要云端热更新的数据键（云端 app_config.assets 里的 key 要一一对应）
-const KEYS = ['network', 'history', 'construction', 'constructionOverall', 'futurePlans', 'busTransfer']
+const KEYS = ['network', 'history', 'construction', 'constructionOverall', 'futurePlans', 'busTransfer', 'lineInfo']
 
 // 包内兜底（必须与云端数据结构一致）
 const FALLBACK = {
@@ -17,6 +17,7 @@ const FALLBACK = {
   constructionOverall: require('../data/construction-overall'),
   futurePlans: require('../data/future-plans'),
   busTransfer: require('../data/bus-transfer'),
+  lineInfo: require('../data/line-info'),
 }
 
 let _localManifest = wx.getStorageSync(MANIFEST_KEY) || null
@@ -38,6 +39,31 @@ function getAsset(key) {
     try { return typeof cached === 'string' ? JSON.parse(cached) : cached } catch (e) {}
   }
   return FALLBACK[key]
+}
+
+// 数据更新时间：优先云端 manifest 里该 key 的 updatedAt，其次整体版本号
+function getAssetMeta(key) {
+  const m = _localManifest || wx.getStorageSync(MANIFEST_KEY) || null
+  const ts =
+    (m && m.timestamps && m.timestamps[key]) || (m && m.version) || ''
+  return { updatedAt: ts, fromCloud: !!ts }
+}
+
+// 最近一次同步的 manifest（version / timestamps / appVersion / notes）
+function getManifest() {
+  return _localManifest || wx.getStorageSync(MANIFEST_KEY) || null
+}
+
+// 只显示到日：2026-12-10
+function formatDate(ts) {
+  if (!ts) return ''
+  const s = String(ts)
+  const m = s.match(/^(\d{4})-(\d{2})-(\d{2})/)
+  if (m) return m[1] + '-' + m[2] + '-' + m[3]
+  const d = new Date(s.replace(' ', 'T'))
+  if (isNaN(d.getTime())) return s
+  const p = (n) => (n < 10 ? '0' + n : '' + n)
+  return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate())
 }
 
 // 后台静默同步
@@ -114,4 +140,4 @@ function markFailure() {
   wx.setStorageSync(FAIL_COUNT_KEY, Math.min(count, 10))
 }
 
-module.exports = { getAsset, syncAll, KEYS }
+module.exports = { getAsset, getAssetMeta, getManifest, formatDate, syncAll, KEYS }

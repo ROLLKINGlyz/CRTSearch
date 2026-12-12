@@ -2661,13 +2661,13 @@ module.exports = {
         "dates": "2023.1.18",
         "remark": "二期南段接轨站"
       },
-      {
-        "name": "南坪",
-        "station": "南坪",
-        "days": 0,
-        "dates": "暂未开通",
-        "remark": "本站暂缓开通"
-      },
+      //{
+        //"name": "南坪",
+        //"station": "南坪",
+        //"days": 0,
+        //"dates": "暂未开通",
+        //"remark": "本站暂缓开通"
+      //},
       {
         "name": "万寿路",
         "station": "万寿路",
@@ -2697,139 +2697,139 @@ module.exports = {
     "items": [
       {
         "section": "15号线一期",
-        "days": 2446,
+        "days": 2081,
         "dates": "2021.3.2-2026.11.12",
         "remark": "重庆首条城轨快线、首条全自动运行线路；开通后运营里程突破600公里"
       },
       {
         "section": "15号线二期（井口至重光立交）",
-        "days": 1823,
+        "days": 1868,
         "dates": "2021.10-2026.11.12",
         "remark": "本次随井口—两江影视城段同步投运；曾家—井口段在建未开通；开工具体日期不详；工期为约数"
       },
       {
         "name": "井口",
         "station": "井口",
-        "days": 2446,
+        "days": 1868,
         "dates": "2026.11.12",
         "remark": "15号线当前终点站"
       },
       {
         "name": "礼学路",
         "station": "礼学路",
-        "days": 2446,
+        "days": 1868,
         "dates": "2026.11.12",
         "remark": ""
       },
       {
         "name": "金山寺",
         "station": "金山寺",
-        "days": 2446,
+        "days": 1868,
         "dates": "2026.11.12",
         "remark": "换乘6号线"
       },
       {
         "name": "欢乐谷",
         "station": "欢乐谷",
-        "days": 2446,
+        "days": 1868,
         "dates": "2026.11.12",
         "remark": "换乘国博线"
       },
       {
         "name": "重光立交",
         "station": "重光立交",
-        "days": 2446,
+        "days": 2081,
         "dates": "2026.11.12",
         "remark": ""
       },
       {
         "name": "重光",
         "station": "重光",
-        "days": 2446,
+        "days": 2081,
         "dates": "2026.11.12",
         "remark": "换乘5号线"
       },
       {
         "name": "金福路",
         "station": "金福路",
-        "days": 2446,
+        "days": 2081,
         "dates": "2026.11.12",
         "remark": ""
       },
       {
         "name": "金童路",
         "station": "金童路",
-        "days": 2446,
+        "days": 2081,
         "dates": "2026.11.12",
         "remark": "换乘3号线"
       },
       {
         "name": "果糖路",
         "station": "果糖路",
-        "days": 2446,
+        "days": 2081,
         "dates": "2026.11.12",
         "remark": ""
       },
       {
         "name": "西南政法大学",
         "station": "西南政法大学",
-        "days": 2446,
+        "days": 2081,
         "dates": "2026.11.12",
         "remark": ""
       },
       {
         "name": "宝圣湖",
         "station": "宝圣湖",
-        "days": 2446,
+        "days": 2081,
         "dates": "2026.11.12",
         "remark": ""
       },
       {
         "name": "双龙湖",
         "station": "双龙湖",
-        "days": 2446,
+        "days": 2081,
         "dates": "2026.11.12",
         "remark": ""
       },
       {
         "name": "江北机场T3航站楼",
         "station": "江北机场T3航站楼",
-        "days": 2446,
+        "days": 2081,
         "dates": "2026.11.12",
         "remark": "预留26号线换乘站；机场枢纽"
       },
       {
-        "name": "天宝",
-        "station": "天宝",
-        "days": 2446,
+        "name": "天堡",
+        "station": "天堡",
+        "days": 2081,
         "dates": "2026.11.12",
         "remark": ""
       },
       {
         "name": "龙港大道",
         "station": "龙港大道",
-        "days": 2446,
+        "days": 2081,
         "dates": "2026.11.12",
         "remark": "换乘2号线"
       },
       {
         "name": "复盛",
         "station": "复盛",
-        "days": 2446,
+        "days": 2081,
         "dates": "2026.11.12",
         "remark": "换乘4号线；国铁枢纽"
       },
       {
-        "name": "福慧大道",
-        "station": "福慧大道",
-        "days": 2446,
+        "name": "福惠大道",
+        "station": "福惠大道",
+        "days": 2081,
         "dates": "2026.11.12",
         "remark": ""
       },
       {
         "name": "两江影视城",
         "station": "两江影视城",
-        "days": 2446,
+        "days": 2081,
         "dates": "2026.11.12",
         "remark": ""
       },
