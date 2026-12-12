@@ -34,6 +34,20 @@ async function findDoc(key, docId) {
   }
 }
 
+// 每个 key 的更新时间（导入 data_store 时写入），供页面显示「数据更新时间」
+async function allTimestamps() {
+  const map = {}
+  try {
+    const all = await db.collection(DATA_COLLECTION).limit(100).get()
+    ;(all.data || []).forEach((d) => {
+      if (d && d.key && d.updatedAt) map[d.key] = d.updatedAt
+    })
+  } catch (e) {
+    console.warn('[getRemoteData] 读取 timestamps 失败', e)
+  }
+  return map
+}
+
 // 没有 app_config 时，版本号取所有数据里最新的 updatedAt
 async function latestUpdatedAt() {
   try {
@@ -74,6 +88,10 @@ exports.main = async (event = {}) => {
         errCode: 0,
         version,
         assets,
+        timestamps: await allTimestamps(),
+        // 发版信息：上传时在云配置里写 appVersion / notes，弹窗优先用这里
+        appVersion: (config && config.appVersion) || '',
+        notes: (config && config.notes) || [],
         source: configVersion ? 'app_config' : 'data_store',
       }
     }

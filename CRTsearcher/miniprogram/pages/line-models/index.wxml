@@ -22,11 +22,15 @@
         </view>
 
         <view class="row-meta">
+          <text class="meta" wx:if="{{row.colorName}}">{{row.colorName}}</text>
           <text class="meta">{{row.formation}}</text>
           <text class="meta">最高 {{row.speed}}</text>
+          <text class="meta" wx:if="{{row.serviceType}}">{{row.serviceType}}</text>
+          <text class="meta" wx:if="{{row.openDate}}">开通 {{row.openDate}}</text>
           <text class="meta" wx:if="{{row.maker}}">{{row.maker}}</text>
         </view>
 
+        <view class="row-culture" wx:if="{{row.culture}}">{{row.culture}}</view>
         <view class="row-note" wx:if="{{row.note}}">{{row.note}}</view>
 
         <view class="row-pantone">{{row.pantone}}</view>

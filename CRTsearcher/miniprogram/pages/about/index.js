@@ -41,7 +41,8 @@ Page({
       const info = wx.getAccountInfoSync && wx.getAccountInfoSync()
       const mp = (info && info.miniProgram) || {}
       const env = mp.envVersion === 'release' ? '正式版' : mp.envVersion === 'trial' ? '体验版' : '开发版'
-      text = (mp.version || '未知版本') + ' · ' + env
+      const ver = require('../../core/app-version').getVersion()
+      text = (ver || '未知版本') + ' · ' + env
     } catch (e) {
       text = ''
     }

@@ -48,11 +48,11 @@
     <view wx:if="{{!hasData}}" class="empty">暂无公交换乘数据</view>
     <view wx:elif="{{!list.length}}" class="empty">没有匹配的站点或线路</view>
 
-    <view wx:for="{{list}}" wx:key="station" wx:for-item="line" class="card">
+    <view wx:for="{{list}}" wx:key="key" wx:for-item="line" class="card">
       <view class="line-head">
-        <view class="dot" style="background:{{line.color}}"></view>
+        <view wx:for="{{line.colors}}" wx:key="*this" wx:for-item="c" class="dot" style="background:{{c}}"></view>
         <view class="station-name">{{line.station}}</view>
-        <text class="line-chip" style="color:{{line.color}}">{{line.lineName}}</text>
+        <text class="line-chip">{{line.lineNames}}</text>
         <text class="tag">{{line.stopTotal}} 个公交站</text>
       </view>
 

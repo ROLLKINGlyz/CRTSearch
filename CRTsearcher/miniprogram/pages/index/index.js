@@ -15,6 +15,10 @@ Page({
     modules: [],
     tierLabel: '普通用户',
     expireText: '',
+    // 新版本提示
+    showUpdate: false,
+    updateVersion: '',
+    updateNotes: [],
   },
 
   async onShow() {
@@ -27,6 +31,50 @@ Page({
       ])
     }
     this.render()
+    this.checkUpdate()
+  },
+
+  // 新版本已下载完成 → 弹窗提示重启
+  checkUpdate() {
+    try {
+      const app = getApp()
+      if (!app || !app.globalData || !app.globalData.pendingUpdate) return
+      const info = require('../../config/changelog')
+
+      // 版本号：与「关于」页同一套来源（上传版本 → config/changelog）
+      const version = require('../../core/app-version').getVersion() || info.version
+
+      let manifest = null
+      try {
+        manifest = require('../../core/remote-data').getManifest()
+      } catch (e) {}
+      const notes =
+        manifest && manifest.notes && manifest.notes.length
+          ? manifest.notes
+          : info.notes || []
+
+      const skipped = wx.getStorageSync('skip_update_version') || ''
+      if (skipped && skipped === version) return
+
+      this.setData({
+        showUpdate: true,
+        updateVersion: version,
+        updateNotes: notes,
+      })
+    } catch (e) {
+      console.warn('[index] 检查更新失败', e)
+    }
+  },
+
+  closeUpdate() {
+    this.setData({ showUpdate: false })
+    wx.setStorageSync('skip_update_version', this.data.updateVersion)
+  },
+
+  restartApp() {
+    this.setData({ showUpdate: false })
+    const app = getApp()
+    if (app && typeof app.applyUpdate === 'function') app.applyUpdate()
   },
 
   render() {

@@ -1,16 +1,20 @@
-const { getAsset } = require('../../core/remote-data')
+const { getAsset, getAssetMeta, formatDate } = require('../../core/remote-data')
 const { colorOf } = require('../../config/lines')
 const { modelBadge, hasModel } = require('../../config/line-models')
+const { stageOf, stageRange, progressOf, showSides, sideProgress, overallProgressOf } = require('../../config/progress')
 
 const STATUS_COLOR = [
   ['土建进行中', '#ff9500'],
   ['围护结构', '#ff9500'],
-  ['主体结构', '#ff9500'],
+  ['主体建设', '#ff9500'],
   ['盾构', '#ff6b00'],
   ['暗挖', '#ff6b00'],
   ['洞通', '#00a3e0'],
   ['主体封顶', '#00a3e0'],
   ['铺轨', '#8a75d1'],
+  ['轨通', '#8a75d1'],
+  ['机电', '#00bcd4'],
+  ['冷滑', '#00bcd4'],
   ['电通', '#00bcd4'],
   ['热滑', '#00bcd4'],
   ['换乘通道建设', '#00bcd4'],
@@ -20,6 +24,28 @@ const STATUS_COLOR = [
   ['试运行', '#0a7a3f'],
   ['已运营', '#0a7f3f'],
 ]
+
+
+// 土建阶段的方法（盾构/暗挖/高架/桥梁/明挖）从状态或左右线字段里取
+function methodOf(status, side) {
+  if (side && side.method) return side.method
+  const s = String(status || '')
+  const keys = ['盾构', '暗挖', '高架', '桥梁', '明挖', '路基']
+  for (const k of keys) if (s.indexOf(k) >= 0) return k
+  return ''
+}
+
+// 左右线：100% 显示洞通，其余显示百分比
+function sideInfo(side, fallbackMethod) {
+  if (!side) return null
+  const pct = Math.max(0, Math.min(100, Number(side.pct) || 0))
+  return {
+    pct,
+    method: side.method || fallbackMethod || '',
+    done: pct >= 100,
+    label: pct >= 100 ? '洞通' : pct + '%',
+  }
+}
 
 function statusColor(status) {
   if (!status) return '#8a919f'
@@ -47,10 +73,13 @@ Page({
     currentLineId: 'all',
     newGroups: [],
     existingGroups: [],
+    depotCards: [],
     overallGroups: [],
     newCount: 0,
     existingCount: 0,
     updatedAt: '',
+    dataSource: '',
+    keyword: '',
   },
 
   onLoad() {
@@ -65,10 +94,16 @@ Page({
   readData() {
     let stationsData = {}
     let overallData = {}
-    try {
-      stationsData = getAsset('construction') || {}
-    } catch (e) {
-      console.error('[construction] 读取在建站点数据失败', e)
+    let dataSource = '云端'
+
+    // 建设动态一律读云端（getAsset 会优先用远端缓存，失败再回落包内数据）
+    if (!stationsData || !stationsData.lines) {
+      try {
+        stationsData = getAsset('construction') || {}
+        dataSource = '云端'
+      } catch (e) {
+        console.error('[construction] 读取在建站点数据失败', e)
+      }
     }
     try {
       overallData = getAsset('constructionOverall') || {}
@@ -77,6 +112,7 @@ Page({
     }
     this.stationsData = stationsData
     this.overallData = overallData
+    this.setData({ dataSource })
   },
 
   bootstrap() {
@@ -114,6 +150,16 @@ Page({
     })
   },
 
+  onKeywordInput(e) {
+    this.setData({ keyword: e.detail.value })
+    this.applyFilter()
+  },
+
+  clearKeyword() {
+    this.setData({ keyword: '' })
+    this.applyFilter()
+  },
+
   switchTab(e) {
     const tab = e.currentTarget.dataset.tab
     if (tab !== 'stations' && tab !== 'overall') return
@@ -137,14 +183,15 @@ Page({
     const { tab } = this.data
 
     if (tab === 'stations') {
-      const { newGroups, existingGroups } = this.buildStationGroups(this.pickLines(this.stationsData))
+      const { newGroups, existingGroups, depotCards } = this.buildStationGroups(this.pickLines(this.stationsData))
       this.setData({
         newGroups,
         existingGroups,
+        depotCards,
         newCount: sumItems(newGroups),
         existingCount: sumItems(existingGroups),
         overallGroups: [],
-        updatedAt: (this.stationsData && this.stationsData.updatedAt) || '',
+        updatedAt: formatDate(getAssetMeta('construction').updatedAt) || (this.stationsData && this.stationsData.updatedAt) || '',
       })
       return
     }
@@ -156,7 +203,7 @@ Page({
       newCount: 0,
       existingCount: 0,
       overallGroups,
-      updatedAt: (this.overallData && this.overallData.updatedAt) || '',
+      updatedAt: formatDate(getAssetMeta('constructionOverall').updatedAt) || (this.overallData && this.overallData.updatedAt) || '',
     })
   },
 
@@ -164,44 +211,153 @@ Page({
   buildStationGroups(list) {
     const news = []
     const existing = []
+    const depots = []
 
     list.forEach((l) => {
-      const items = (l.items || []).map((it, idx) => ({
-        ...it,
-        _key: `${l.id}-${it.no || idx}-${it.type || 'x'}`,
-        statusColor: statusColor(it.status),
-      }))
+      const kw = String(this.data.keyword || '').trim()
+      const rawItems = (l.items || []).filter((it) => {
+        if (!kw) return true
+        const hay = [it.no, it.name, it.from, it.to, it.status, it.stage, it.remark]
+          .filter(Boolean)
+          .join(' ')
+        return hay.indexOf(kw) >= 0
+      })
+
+      const items = rawItems.map((it, idx) => {
+        const stage = it.stage || stageOf(it.status)
+        // 有阶段就按阶段权重折算；没有阶段就退回原始 progress
+        const computed = progressOf(it.status, it.stagePercent, it.type)
+        const raw =
+          it.progress === null || it.progress === undefined || it.progress === ''
+            ? null
+            : Number(it.progress)
+        const value = computed !== null ? computed : raw
+
+        const stationList =
+          it.stations && it.stations.length
+            ? it.stations.slice()
+            : it.station
+              ? [it.station]
+              : []
+
+        const accessLineList =
+          it.accessLines && it.accessLines.length
+            ? it.accessLines.slice()
+            : it.accessLine
+              ? [it.accessLine]
+              : []
+
+        const fallbackMethod = methodOf(it.status, null)
+        const leftInfo = sideInfo(it.left, fallbackMethod)
+        const rightInfo = sideInfo(it.right, fallbackMethod)
+
+        // 总进度：左右线各自按阶段折算，再按长度/等权合并
+        const overall = overallProgressOf({ ...it, stage })
+        const merged = overall !== null && overall !== undefined ? overall : value
+        const noProgress = merged === null || !isFinite(merged)
+        const pct = noProgress ? 0 : Math.max(0, Math.min(100, merged))
+        // 土建阶段：右上角大标签只写「土建」，具体方法挪到左右线旁
+        const statusLabel =
+          stage === '土建施工' && (leftInfo || rightInfo || it.status) ? '土建' : it.status
+        let typeLabel = '区间'
+        if (it.type === 'station') typeLabel = '车站'
+        else if (it.type === 'channel') typeLabel = '通道'
+        else if (it.type === 'depot') typeLabel = '车辆段'
+        else if (l.id === 'link') typeLabel = '联络线'
+        else if (String(it.no || '').indexOf('联络线') >= 0 || String(it.name || '').indexOf('联络线') >= 0) typeLabel = '联络线'
+
+        return {
+          ...it,
+          typeLabel,
+          stage,
+          _key: `${l.id}-${it.no || idx}-${it.type || 'x'}`,
+          statusColor: statusColor(it.status),
+          statusLabel,
+          pct,
+          noProgress,
+          stationText: stationList.join('、'),
+          accessLineList,
+          sidesVisible: showSides(stage),
+          // 当前阶段内的完成度（车站用；没写 stagePercent 时按 50%）
+          stagePct: (() => {
+            const v = Number(it.stagePercent)
+            if (isFinite(v)) return Math.round(v > 1 ? v : v * 100)
+            // 固定值节点（主体封顶/洞通/轨通/电通…）没填百分比时视为已完成
+            const range = stageRange(it.stage || stageOf(it.status), it.type)
+            if (range && range.from === range.to) return 100
+            return 50
+          })(),
+          // 左右线原始百分比的平均（仅区间用）
+          avgPct:
+            leftInfo && rightInfo
+              ? Math.round((leftInfo.pct + rightInfo.pct) / 2)
+              : null,
+          leftInfo,
+          rightInfo,
+          // 停滞（站后待进场）：列表标黄
+          stalled: stage === '站后待进场' || it.status === '停滞',
+        }
+      })
 
       const base = {
         lineId: l.id,
         lineName: l.name || l.id,
         color: colorOf(l.id, l.color),
-        model: modelBadge(l.id),
+        model: modelBadge(l.modelLine || l.id),
         modelPending: !hasModel(l.id),
       }
 
       const newItems = items.filter((it) => !isExistingItem(it))
       const oldItems = items.filter((it) => isExistingItem(it))
 
-      if (newItems.length) news.push({ ...base, items: newItems })
+      if (newItems.length) {
+        news.push({ ...base, items: newItems })
+      }
       if (oldItems.length) existing.push({ ...base, items: oldItems })
+
+      items
+        .filter((it) => it.type === 'depot')
+        .forEach((it) => {
+          depots.push({
+            lineId: l.id,
+            lineName: l.name || l.id,
+            color: colorOf(l.id, l.color),
+            name: it.name,
+            station: it.stationText || '',
+            accessLineList: it.accessLineList || [],
+            status: it.status,
+            statusColor: it.statusColor,
+            pct: it.pct,
+            stagePct: it.stagePct,
+            remark: it.remark || '',
+          })
+        })
+      // 搜索时没有命中的线路整组隐藏
+      if (kw && !newItems.length && !oldItems.length) return
     })
 
-    return { newGroups: news, existingGroups: existing }
+    return { newGroups: news, existingGroups: existing, depotCards: depots }
   },
 
   buildOverallGroups(list) {
+    const kw = String(this.data.keyword || '').trim()
     return list.map((l) => ({
       lineId: l.id,
       lineName: l.name || l.id,
       color: colorOf(l.id, l.color),
-      model: modelBadge(l.id),
+      model: modelBadge(l.modelLine || l.id),
       modelPending: !hasModel(l.id),
-      phases: (l.phases || []).map((p, idx) => ({
+      phases: (l.phases || [])
+        .filter((p) => {
+          if (!kw) return true
+          const hay = [p.phase, p.scope, p.status, p.expected].filter(Boolean).join(' ')
+          return hay.indexOf(kw) >= 0
+        })
+        .map((p, idx) => ({
         ...p,
         _key: `${l.id}-${p.phase || ''}-${idx}`,
         statusColor: statusColor(p.status),
       })),
-    }))
+    })).filter((g) => !kw || g.phases.length > 0)
   },
 })

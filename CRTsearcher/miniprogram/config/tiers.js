@@ -18,6 +18,16 @@ const PLANS = {
     desc: '全部功能 · 30 天',
     highlight: false,
   },
+  pro_month: {
+    id: 'pro_month',
+    name: '月度 fans',
+    tier: 1,
+    days: 30,
+    price: 3,
+    tag: '月付',
+    desc: '解锁实时客流、远期详情 · 30 天',
+    highlight: false,
+  },
   pro_quarter: {
     id: 'pro_quarter',
     name: '季度 fans',

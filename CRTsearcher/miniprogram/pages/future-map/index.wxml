@@ -92,9 +92,12 @@
             <view wx:for="{{selectedStation.progressInfos}}" wx:key="index" class="prog-card">
               <view class="prog-head">
                 <text class="prog-status" style="color:{{item.color}}">{{item.lineName}} · {{item.status}}</text>
-                <text class="prog-pct">{{item.progress}}%</text>
               </view>
-              <view class="prog-bar"><view class="prog-fill" style="width:{{item.progress}}%;background:{{item.color}}"></view></view>
+              <view class="prog-bar-row">
+                <view class="prog-bar"><view class="prog-fill" style="width:{{item.pct}}%;background:{{item.color}}"></view></view>
+                <text class="prog-pct">{{item.pct === null ? '—' : item.pct + '%'}}</text>
+              </view>
+              <view wx:if="{{item.stagePct !== null}}" class="prog-stage">当前阶段进度 {{item.stagePct}}%</view>
               <view wx:if="{{item.remark}}" class="prog-remark">备注：{{item.remark}}</view>
             </view>
           </view>
@@ -113,9 +116,9 @@
               <view wx:for="{{selectedStation.historyInfos}}" wx:key="lineName" class="prog-card">
                 <view class="prog-head">
                   <text class="prog-status" style="color:{{item.color}}">{{item.lineName}} · {{item.section || item.name || item.station}}</text>
-                  <text class="prog-pct">{{item.days}}天</text>
+                  <text class="prog-days">{{item.days}} 天</text>
                 </view>
-                <view class="prog-remark">{{item.dates}}</view>
+                <view wx:if="{{item.dates}}" class="plan-timeline">开通 {{item.dates}}</view>
                 <view wx:if="{{item.remark}}" class="prog-remark">备注：{{item.remark}}</view>
               </view>
             </block>
@@ -138,12 +141,18 @@
                   <text wx:if="{{!item.planInfo}}" class="empty-text" style="font-size:12px;">暂无明确建设时间表</text>
                 </view>
                 <block wx:if="{{item.planInfo}}">
-                  <view style="font-size:13px; margin-top:6px;">
-                    <text style="font-weight:600; color:#e4002b;">{{item.planInfo.timeline}}</text>
-                    <text wx:if="{{item.planInfo.probability}}" class="type-badge" style="background:#f0f0f0; color:#666; margin-left:6px;">概率{{item.planInfo.probability}}</text>
+                  <!-- 期次（第五期 / 第六期…）：单独一行，橙色强调 -->
+                  <view wx:if="{{item.planInfo.timeline}}" class="plan-timeline">{{item.planInfo.timeline}}</view>
+
+                  <!-- 概率：四档配色，单独一行 -->
+                  <view wx:if="{{item.planInfo.probability}}" class="plan-prob-row">
+                    <text
+                      class="prob {{item.planInfo.probability === '较大' ? 'prob-high' : (item.planInfo.probability === '适中' || item.planInfo.probability === '中等' ? 'prob-mid' : (item.planInfo.probability === '较小' ? 'prob-low' : 'prob-none'))}}"
+                    >{{probPrefix}}概率{{item.planInfo.probability}}</text>
                   </view>
-                  <view wx:if="{{item.planInfo.source}}" style="font-size:12px; color:#8a919f; margin-top:4px;">出处：{{item.planInfo.source}}</view>
-                  <view wx:if="{{item.planInfo.remark}}" style="font-size:12px; color:#b76e00; margin-top:4px;">备注：{{item.planInfo.remark}}</view>
+
+                  <view wx:if="{{item.planInfo.source}}" class="plan-source">出处：{{item.planInfo.source}}</view>
+                  <view wx:if="{{item.planInfo.remark}}" class="plan-remark">{{item.planInfo.remark}}</view>
                 </block>
               </view>
             </block>
