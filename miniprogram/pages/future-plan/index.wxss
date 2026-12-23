@@ -1,0 +1,169 @@
+/* 顶部横滑标签栏 */
+.chips {
+  white-space: nowrap;
+  padding: 10px 12px;
+  background: #fff;
+  border-bottom: 1px solid #eef0f4;
+  margin-bottom: 12px;
+}
+.chip {
+  display: inline-block;
+  padding: 4px 12px;
+  margin-right: 8px;
+  border-radius: 14px;
+  background: #eef2f7;
+  color: #4a5568;
+  font-size: 12px;
+}
+.chip.active {
+  background: #333;
+  color: #fff;
+}
+
+/* 线路卡片 */
+.line-card {
+  padding: 14px;
+  margin-bottom: 12px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.line-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #f0f2f5;
+  margin-bottom: 4px;
+}
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 5px;
+  flex-shrink: 0;
+}
+.line-name {
+  font-size: 16px;
+  font-weight: 600;
+  color: #1f2329;
+  flex: 1;
+}
+
+/* 车型标签：颜色随线路 */
+.model-chip {
+  font-size: 10px;
+  line-height: 1;
+  padding: 4px 7px;
+  border-radius: 6px;
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+
+/* 区间条目 */
+.plan-item {
+  padding: 12px 0;
+  border-bottom: 1px solid #f5f7fa;
+}
+.plan-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.plan-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: #1f2329;
+  line-height: 1.5;
+  word-break: break-word;
+}
+
+/* 名称 + 类型标识：同一行 */
+.plan-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.plan-head .plan-name { flex: 1; min-width: 0; }
+
+/* 概率：单独一行 */
+.plan-prob-row {
+  display: flex;
+  margin-top: 6px;
+}
+.tag,
+.prob {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 20px;
+  padding: 0 7px;
+  border-radius: 6px;
+  font-size: 10px;
+  line-height: 1;
+  box-sizing: border-box;
+  white-space: nowrap;
+}
+.tag-sec { background: #e6f0fb; color: #0057b7; }
+.model-tag { background: #eef2f7; color: #4a5568; }
+
+/* 四档概率 */
+.prob-high { background: #fff1d6; color: #b76e00; }
+.prob-mid { background: #e6f0fb; color: #0057b7; }
+.prob-low { background: #eef2f7; color: #4a5568; }
+.prob-none { background: #ffffff; color: #b9bfc9; border: 1px solid #e6e8eb; }
+
+/* 信息行 */
+.info-row {
+  display: flex;
+  align-items: flex-start;
+  margin-top: 6px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.label {
+  width: 64px;
+  flex-shrink: 0;
+  color: #8a919f;
+}
+.value {
+  flex: 1;
+  min-width: 0;
+  color: #1f2329;
+  word-break: break-word;
+}
+
+/* 备注 */
+.item-remark {
+  margin-top: 6px;
+  font-size: 11px;
+  line-height: 1.6;
+  color: #8a919f;
+  word-break: break-word;
+}
+
+/* 底部跳转按钮 */
+.detail-btn {
+  margin-top: 14px;
+  background: #f8f9fb;
+  color: #0057b7;
+  border-radius: 8px;
+  font-size: 13px;
+  text-align: center;
+  padding: 10px;
+  border: 1px solid #eef0f4;
+  font-weight: 500;
+}
+
+/* 搜索框（与公交页一致） */
+.search-card { padding: 10px 12px; }
+.search-box {
+  display: flex;
+  align-items: center;
+  background: #f5f6f8;
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+.search-icon { font-size: 13px; margin-right: 6px; color: #8a919f; }
+.search-input { flex: 1; font-size: 13px; color: #1f2329; }
+.search-clear { font-size: 13px; color: #b9bfc9; padding: 0 4px; }

@@ -1,0 +1,33 @@
+<view class="page orders-page">
+  <view class="card summary">
+    <view class="sum-title">当前档位：{{tierLabel}}</view>
+    <view class="muted">有效期至：{{expireText}}</view>
+  </view>
+
+  <view wx:if="{{loading}}" class="card empty">加载中…</view>
+
+  <block wx:else>
+    <view wx:if="{{!records.length}}" class="card empty">暂无订单记录</view>
+    <view wx:for="{{records}}" wx:key="key" class="card rec">
+      <view class="rec-top">
+        <view class="rec-left">
+          <text class="rec-type {{item.kind === 'buy' ? 'buy' : 'redeem'}}">{{item.kind === 'buy' ? '购买' : '兑换'}}</text>
+          <text class="rec-name">{{item.planName}}</text>
+        </view>
+        <text wx:if="{{item.kind === 'buy'}}" class="rec-amount">{{item.feeText}}</text>
+        <text wx:else class="rec-status">{{item.statusText}}</text>
+      </view>
+      <view class="rec-row muted">
+        <text>时间：{{item.timeText}}</text>
+        <text wx:if="{{item.kind === 'buy'}}">{{item.statusText}}</text>
+      </view>
+      <view wx:if="{{item.kind === 'buy' && item.orderNo}}" class="rec-row muted">
+        <text>订单号：{{item.orderNo}}</text>
+      </view>
+    </view>
+  </block>
+
+  <view class="card hint">
+    <view class="hint-line">购买记录来自官方支付订单，兑换记录来自作者赠送的兑换码；如有异常请通过「关于作者」反馈。</view>
+  </view>
+</view>

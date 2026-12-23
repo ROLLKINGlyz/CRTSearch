@@ -1,0 +1,229 @@
+<view class="page">
+  <view class="card">
+    <view class="row">
+      <text class="title">在建线路</text>
+      <text class="muted">{{dataSource}} · {{updatedAt}}</text>
+    </view>
+  </view>
+
+  <view class="card search-card">
+    <view class="search-box">
+      <text class="search-icon">🔍</text>
+      <input
+        class="search-input"
+        value="{{keyword}}"
+        placeholder="搜索车站、区间、编号或状态"
+        confirm-type="search"
+        bindinput="onKeywordInput"
+      />
+      <text wx:if="{{keyword}}" class="search-clear" bindtap="clearKeyword">✕</text>
+    </view>
+  </view>
+
+  <view class="card tabs">
+    <view class="tab {{tab === 'stations' ? 'active' : ''}}" data-tab="stations" bindtap="switchTab">站点与区间</view>
+    <view class="tab {{tab === 'overall' ? 'active' : ''}}" data-tab="overall" bindtap="switchTab">整体进度</view>
+  </view>
+
+  <scroll-view scroll-x class="chips" show-scrollbar="{{false}}">
+    <view
+      wx:for="{{lines}}"
+      wx:key="id"
+      class="chip {{currentLineId === item.id ? 'active' : ''}}"
+      data-id="{{item.id}}"
+      bindtap="selectLine"
+      style="{{currentLineId === item.id ? 'background:' + item.color + ';color:#fff;' : ''}}"
+    >{{item.name}}</view>
+  </scroll-view>
+
+  <block wx:if="{{tab === 'stations'}}">
+    <!-- 一、新建线路 -->
+    <view class="section-head" wx:if="{{newCount > 0}}">
+      <text class="section-title">新建线路</text>
+      <text class="section-count">{{newCount}} 项</text>
+    </view>
+
+    <view wx:for="{{newGroups}}" wx:key="lineId" wx:for-item="line" class="card">
+      <view class="line-head">
+        <view class="dot" style="background:{{line.color}}"></view>
+        <view class="line-name">{{line.lineName}}</view>
+        <text class="model-chip {{line.modelPending ? 'pending' : ''}}">{{line.model}}</text>
+        <text class="tag">{{line.items.length}} 项</text>
+      </view>
+
+      <view wx:for="{{line.items}}" wx:key="_key" wx:for-item="it" class="tl-entry {{it.stalled ? 'stalled' : ''}}">
+      <view class="tl-item {{it.type}}">
+        <view class="tl-rail">
+          <view wx:if="{{it.type === 'section'}}" class="tl-line up"></view>
+          <view class="tl-dot" style="background:{{line.color}};border-color:{{line.color}}"></view>
+          <view wx:if="{{it.type === 'section'}}" class="tl-line down"></view>
+        </view>
+
+        <view class="tl-body">
+          <view class="item-head">
+            <text class="item-no">{{it.no}}</text>
+            <text class="item-type {{it.type}}">{{it.typeLabel}}</text>
+            <text class="item-name {{it.type}}">{{it.name ? it.name : it.from + ' — ' + it.to}}</text>
+            <text class="item-status" style="color:{{it.statusColor}}">{{it.statusLabel}}</text>
+          </view>
+
+          <view class="progress-row">
+            <view class="progress">
+              <view class="bar" style="width:{{it.pct}}%;background:{{line.color}}"></view>
+            </view>
+            <text class="bar-pct">{{it.noProgress ? '—' : it.pct + '%'}}</text>
+          </view>
+
+          <view wx:if="{{it.stage}}" class="stage-line">
+            <text class="stage-label">当前阶段进度</text>
+            <text class="stage-value">{{it.type === 'section' && it.avgPct !== null ? it.avgPct + '%' : it.stagePct + '%'}}</text>
+          </view>
+
+          <view wx:if="{{it.type === 'depot' && it.stationText}}" class="depot-station">接 {{it.stationText}}</view>
+          <view wx:for="{{it.accessLineList}}" wx:key="*this" wx:for-item="al" class="depot-link">出入库线接 {{al}}</view>
+
+          <!-- 铺轨之前分左右线；之后只显示综合进度 -->
+          <view wx:if="{{it.sidesVisible && (it.leftInfo || it.rightInfo)}}" class="sides">
+            <view class="side-row" wx:if="{{it.leftInfo}}">
+              <text class="side-label">左线</text>
+              <text wx:if="{{it.leftInfo.method}}" class="side-method">{{it.leftInfo.method}}进度</text>
+              <view class="side-bar"><view class="side-fill" style="width:{{it.leftInfo.pct}}%;background:{{line.color}}"></view></view>
+              <text class="side-pct {{it.leftInfo.done ? 'done' : ''}}">{{it.leftInfo.label}}</text>
+            </view>
+            <view class="side-row" wx:if="{{it.rightInfo}}">
+              <text class="side-label">右线</text>
+              <text wx:if="{{it.rightInfo.method}}" class="side-method">{{it.rightInfo.method}}进度</text>
+              <view class="side-bar"><view class="side-fill" style="width:{{it.rightInfo.pct}}%;background:{{line.color}}"></view></view>
+              <text class="side-pct {{it.rightInfo.done ? 'done' : ''}}">{{it.rightInfo.label}}</text>
+            </view>
+          </view>
+
+
+        </view>
+      </view>
+      <view wx:if="{{it.remark}}" class="tl-remark-row {{it.type === 'channel' ? 'flat' : ''}}">备注：{{it.remark}}</view>
+      </view>
+    </view>
+
+    <!-- 二、剩余工程 -->
+    <view class="section-head" wx:if="{{existingCount > 0}}">
+      <text class="section-title">剩余工程</text>
+      <text class="section-count">{{existingCount}} 项</text>
+    </view>
+
+    <view wx:for="{{existingGroups}}" wx:key="lineId" wx:for-item="line" class="card">
+      <view class="line-head">
+        <view class="dot" style="background:{{line.color}}"></view>
+        <view class="line-name">{{line.lineName}}</view>
+        <text class="model-chip {{line.modelPending ? 'pending' : ''}}">{{line.model}}</text>
+        <text class="tag">{{line.items.length}} 项</text>
+      </view>
+
+      <view wx:for="{{line.items}}" wx:key="_key" wx:for-item="it" class="tl-entry {{it.stalled ? 'stalled' : ''}}">
+      <view class="tl-item {{it.type}}">
+        <view class="tl-rail">
+          <view wx:if="{{it.type === 'section'}}" class="tl-line up"></view>
+          <view class="tl-dot" style="background:{{line.color}};border-color:{{line.color}}"></view>
+          <view wx:if="{{it.type === 'section'}}" class="tl-line down"></view>
+        </view>
+
+        <view class="tl-body">
+          <view class="item-head">
+            <text class="item-no">{{it.no}}</text>
+            <text class="item-type {{it.type}}">{{it.typeLabel}}</text>
+            <text class="item-name {{it.type}}">{{it.name ? it.name : it.from + ' — ' + it.to}}</text>
+            <text class="item-status" style="color:{{it.statusColor}}">{{it.statusLabel}}</text>
+          </view>
+
+          <view class="progress-row">
+            <view class="progress">
+              <view class="bar" style="width:{{it.pct}}%;background:{{line.color}}"></view>
+            </view>
+            <text class="bar-pct">{{it.noProgress ? '—' : it.pct + '%'}}</text>
+          </view>
+
+          <view wx:if="{{it.stage}}" class="stage-line">
+            <text class="stage-label">当前阶段进度</text>
+            <text class="stage-value">{{it.type === 'section' && it.avgPct !== null ? it.avgPct + '%' : it.stagePct + '%'}}</text>
+          </view>
+
+          <view wx:if="{{it.type === 'depot' && it.stationText}}" class="depot-station">接 {{it.stationText}}</view>
+          <view wx:for="{{it.accessLineList}}" wx:key="*this" wx:for-item="al" class="depot-link">出入库线接 {{al}}</view>
+
+          <!-- 铺轨之前分左右线；之后只显示综合进度 -->
+          <view wx:if="{{it.sidesVisible && (it.leftInfo || it.rightInfo)}}" class="sides">
+            <view class="side-row" wx:if="{{it.leftInfo}}">
+              <text class="side-label">左线</text>
+              <text wx:if="{{it.leftInfo.method}}" class="side-method">{{it.leftInfo.method}}进度</text>
+              <view class="side-bar"><view class="side-fill" style="width:{{it.leftInfo.pct}}%;background:{{line.color}}"></view></view>
+              <text class="side-pct {{it.leftInfo.done ? 'done' : ''}}">{{it.leftInfo.label}}</text>
+            </view>
+            <view class="side-row" wx:if="{{it.rightInfo}}">
+              <text class="side-label">右线</text>
+              <text wx:if="{{it.rightInfo.method}}" class="side-method">{{it.rightInfo.method}}进度</text>
+              <view class="side-bar"><view class="side-fill" style="width:{{it.rightInfo.pct}}%;background:{{line.color}}"></view></view>
+              <text class="side-pct {{it.rightInfo.done ? 'done' : ''}}">{{it.rightInfo.label}}</text>
+            </view>
+          </view>
+
+
+        </view>
+      </view>
+      <view wx:if="{{it.remark}}" class="tl-remark-row {{it.type === 'channel' ? 'flat' : ''}}">备注：{{it.remark}}</view>
+      </view>
+    </view>
+
+    <!-- 车辆段及出入线：单列汇总，不混进正线时间轴 -->
+    <block wx:if="{{depotCards.length}}">
+      <view class="section-head">
+        <text class="section-title">车辆段及出入线</text>
+        <text class="section-count">{{depotCards.length}} 处</text>
+      </view>
+      <view class="card">
+        <view wx:for="{{depotCards}}" wx:key="name" wx:for-item="d" class="depot-row">
+          <view class="depot-head">
+            <view class="dot" style="background:{{d.color}}"></view>
+            <text class="depot-name">{{d.name}}</text>
+            <text class="depot-status" style="color:{{d.statusColor}}">{{d.status}}</text>
+            <text class="depot-pct">{{d.pct === null ? '—' : d.pct + '%'}}</text>
+          </view>
+          <view class="depot-line">
+            <text class="depot-line-name">{{d.lineName}}</text>
+            <text wx:if="{{d.station}}" class="depot-chip">接 {{d.station}}</text>
+            <text wx:for="{{d.accessLineList}}" wx:key="*this" wx:for-item="al" class="depot-chip">出入库线 {{al}}</text>
+          </view>
+          <view wx:if="{{d.remark}}" class="depot-remark">{{d.remark}}</view>
+        </view>
+      </view>
+    </block>
+
+    <view wx:if="{{!newCount && !existingCount}}" class="empty">该线路暂无站点/区间数据</view>
+  </block>
+
+  <block wx:if="{{tab === 'overall'}}">
+    <view wx:if="{{!overallGroups.length}}" class="empty">该线路暂无整体进度数据</view>
+    <view wx:for="{{overallGroups}}" wx:key="lineId" wx:for-item="line" class="card">
+      <view class="line-head">
+        <view class="dot" style="background:{{line.color}}"></view>
+        <view class="line-name">{{line.lineName}}</view>
+        <text class="model-chip {{line.modelPending ? 'pending' : ''}}">{{line.model}}</text>
+      </view>
+      <view wx:for="{{line.phases}}" wx:key="_key" wx:for-item="p" class="phase">
+        <view class="phase-head">
+          <text class="phase-tag">{{p.phase}}</text>
+          <text class="phase-scope">{{p.scope}}</text>
+          <text class="item-status" style="color:{{p.statusColor}}">{{p.status}}</text>
+        </view>
+        <view class="phase-meta">
+          <text class="muted">预计开通：{{p.expected}}</text>
+        </view>
+        <view class="phase-tags">
+          <text wx:if="{{p.formation}}" class="meta-chip">编组 {{p.formation}}</text>
+          <text wx:if="{{p.mileage}}" class="meta-chip">里程 {{p.mileage}}</text>
+          <text wx:if="{{p.speed}}" class="meta-chip">时速 {{p.speed}}</text>
+        </view>
+        <view wx:if="{{p.remark}}" class="remark">备注：{{p.remark}}</view>
+      </view>
+    </view>
+  </block>
+</view>

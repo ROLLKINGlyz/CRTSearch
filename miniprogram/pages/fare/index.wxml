@@ -1,0 +1,71 @@
+<view class="page" bindtap="closeDropdown">
+  
+  <!-- 输入卡片 -->
+  <view class="card" catchtap="noop">
+    <!-- 起点 -->
+    <view class="input-group">
+      <text class="label">起点</text>
+      <input 
+        class="search-input" 
+        placeholder="输入站点名称" 
+        value="{{fromInput}}" 
+        bindinput="onFromInput" 
+        bindfocus="onFromFocus" 
+      />
+      <!-- 起点下拉列表 -->
+      <scroll-view wx:if="{{showFromDropdown}}" class="dropdown" scroll-y>
+        <view 
+          wx:for="{{fromMatches}}" 
+          wx:key="*this" 
+          class="dropdown-item {{fromName === item ? 'active' : ''}}" 
+          data-name="{{item}}" 
+          bindtap="onSelectFrom"
+        >{{item}}</view>
+        <view wx:if="{{!fromMatches.length}}" class="dropdown-empty">未找到站点</view>
+      </scroll-view>
+    </view>
+
+    <!-- 交换按钮 -->
+    <view class="swap" bindtap="swap">⇅ 交换</view>
+
+    <!-- 终点 -->
+    <view class="input-group">
+      <text class="label">终点</text>
+      <input 
+        class="search-input" 
+        placeholder="输入站点名称" 
+        value="{{toInput}}" 
+        bindinput="onToInput" 
+        bindfocus="onToFocus" 
+      />
+      <!-- 终点下拉列表 -->
+      <scroll-view wx:if="{{showToDropdown}}" class="dropdown" scroll-y>
+        <view 
+          wx:for="{{toMatches}}" 
+          wx:key="*this" 
+          class="dropdown-item {{toName === item ? 'active' : ''}}" 
+          data-name="{{item}}" 
+          bindtap="onSelectTo"
+        >{{item}}</view>
+        <view wx:if="{{!toMatches.length}}" class="dropdown-empty">未找到站点</view>
+      </scroll-view>
+    </view>
+
+    <button class="btn" style="margin-top:16px;" bindtap="query">查询票价</button>
+  </view>
+
+  <!-- 结果展示 -->
+  <view wx:if="{{result}}" class="card result">
+    <view class="fare">{{result.fare}}<text class="unit">元</text></view>
+    <view class="muted">里程：{{result.km}} km · {{result.sourceLabel}}</view>
+    <view class="muted" style="margin-top:6px;">{{fromName}} → {{toName}}</view>
+    <view wx:if="{{result.routeText}}" class="route">
+      <view class="route-title">计费路径</view>
+      <view class="route-text">{{result.routeText}}</view>
+    </view>
+  </view>
+
+  <view class="card muted">
+    票价规则：0–4km 2元，4–8km 3元，8–12km 4元，12–17km 5元，17–23km 6元，23–30km 7元，30–40km 8元，40–55km 9元，55km 以上每 20km 加 1 元，江跳线璧铜线另算。
+  </view>
+</view>
