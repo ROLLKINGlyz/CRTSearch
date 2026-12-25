@@ -7,7 +7,7 @@ const {
 } = require('../../core/tier')
 
 function tierLabelOf(t) {
-  return t === 0 ? '普通用户' : t === 1 ? 'fans' : 'fans+'
+  return t === 0 ? '普通用户' : t === 1 ? 'fans' : 'fansplus'
 }
 
 Page({
@@ -34,24 +34,66 @@ Page({
     this.checkUpdate()
   },
 
+  // 云端 notes 可能是数组也可能是字符串（后台填错/换行），统一成数组
+  normNotes(v) {
+    if (Array.isArray(v)) {
+      return v.map((x) => String(x || '').trim()).filter((x) => x)
+    }
+    if (typeof v === 'string') {
+      const s = v.trim()
+      if (s.startsWith('[')) {
+        try {
+          const arr = JSON.parse(s)
+          if (Array.isArray(arr)) {
+            return arr.map((x) => String(x || '').trim()).filter((x) => x)
+          }
+        } catch (e) {}
+      }
+      return s
+        .split(/\r?\n|[;；]/)
+        .map((x) => x.trim())
+        .filter((x) => x)
+    }
+    return []
+  },
+
   // 新版本已下载完成 → 弹窗提示重启
-  checkUpdate() {
+  async checkUpdate() {
     try {
       const app = getApp()
       if (!app || !app.globalData || !app.globalData.pendingUpdate) return
       const info = require('../../config/changelog')
+      const remoteData = require('../../core/remote-data')
+      const appVersion = require('../../core/app-version')
 
-      // 版本号：与「关于」页同一套来源（上传版本 → config/changelog）
-      const version = require('../../core/app-version').getVersion() || info.version
-
+      // 1) 先拿本地 manifest；没有版本/说明时再直接调云端取一次
       let manifest = null
       try {
-        manifest = require('../../core/remote-data').getManifest()
+        manifest = remoteData.getManifest()
       } catch (e) {}
-      const notes =
-        manifest && manifest.notes && manifest.notes.length
-          ? manifest.notes
-          : info.notes || []
+      const hasNotes = manifest && this.normNotes(manifest.notes).length > 0
+      if (!manifest || !hasNotes || !manifest.appVersion) {
+        try {
+          const res = await wx.cloud.callFunction({
+            name: 'getRemoteData',
+            data: { key: '__manifest__' },
+          })
+          const r = (res && res.result) || {}
+          if (r.errCode === 0) manifest = r
+        } catch (e) {
+          console.warn('[index] 拉取 manifest 失败', e)
+        }
+      }
+
+      // 2) 版本号：上传版本 → 云端 appVersion → 本地 changelog
+      const version =
+        appVersion.getUploadVersion() ||
+        (manifest && manifest.appVersion) ||
+        info.version
+
+      // 3) 更新说明优先用云端，云端没有才用本地
+      let notes = this.normNotes(manifest && manifest.notes)
+      if (!notes.length) notes = this.normNotes(info.notes)
 
       const skipped = wx.getStorageSync('skip_update_version') || ''
       if (skipped && skipped === version) return
@@ -121,5 +163,9 @@ Page({
 
   goAbout() {
     wx.navigateTo({ url: '/pages/about/index' })
+  },
+
+  goOrders() {
+    wx.navigateTo({ url: '/pages/orders/index' })
   },
 })

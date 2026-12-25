@@ -17,6 +17,8 @@ const PLANS = {
   pro_quarter: { tier: 1, days: 90, name: '季度 Pro' },
   promax_quarter: { tier: 2, days: 90, name: '季度 ProMax' },
   promax_year: { tier: 2, days: 365, name: '年度 ProMax' },
+  pro_trial7: { tier: 1, days: 7, name: 'fans 7日体验' },
+  promax_trial7: { tier: 2, days: 7, name: 'fansplus 7日体验' },
   internal: { tier: 2, days: 0, name: '永久体验 ProMax', permanent: true },
 }
 

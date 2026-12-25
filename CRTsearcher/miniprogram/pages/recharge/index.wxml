@@ -5,12 +5,60 @@
     <view class="hero-expire">有效期至：{{expireText}}</view>
     <view wx:if="{{pendingText}}" class="hero-pending">已登记：{{pendingText}}</view>
     <view wx:if="{{payMode === 'mock'}}" class="mock-tip">开发模式 · 仅支持内置测试码</view>
+  </view>
 
+  <view class="tabs">
+    <view class="tab {{tab === 'buy' ? 'active' : ''}}" data-tab="buy" bindtap="switchTab">购买</view>
+    <view class="tab {{tab === 'redeem' ? 'active' : ''}}" data-tab="redeem" bindtap="switchTab">赠品兑换</view>
+  </view>
+
+  <!-- 购买：先选套餐，再点下方「立即购买」 -->
+  <block wx:if="{{tab === 'buy'}}">
+  <view class="card section">
+    <view class="section-title">高级权益</view>
+    <view
+      wx:for="{{plans}}"
+      wx:key="id"
+      class="plan {{item.highlight ? 'highlight' : ''}} {{selectedId === item.id ? 'selected' : ''}}"
+      data-id="{{item.id}}"
+      bindtap="selectPlan"
+    >
+      <view class="plan-top">
+        <view class="plan-left">
+          <view class="plan-name">
+            {{item.name}}
+            <text wx:if="{{item.tag}}" class="badge">{{item.tag}}</text>
+          </view>
+          <view class="hint-line">{{item.desc}}</view>
+        </view>
+        <view class="plan-price">
+          <text class="price-num">{{item.priceText}}</text>
+          <text class="price-unit">{{item.unit}}</text>
+        </view>
+      </view>
+
+      <view class="modules">
+        <text wx:for="{{item.modules}}" wx:key="*this" wx:for-item="m" class="module-tag">+ {{m}}</text>
+      </view>
+    </view>
+
+    <view class="buy-bar">
+      <view class="btn buy-btn {{buying ? 'disabled' : ''}}" bindtap="buy">
+        {{buying ? '支付中…' : '立即购买'}}
+      </view>
+    </view>
+  </view>
+  </block>
+
+  <!-- 赠品兑换 -->
+  <block wx:elif="{{tab === 'redeem'}}">
+  <view class="card section">
+    <view class="section-title">赠送兑换码</view>
     <view class="code-box">
       <input
         class="code-input"
         value="{{code}}"
-        placeholder="输入解锁码"
+        placeholder="输入作者赠送的兑换码"
         placeholder-class="code-ph"
         confirm-type="done"
         bindinput="onInput"
@@ -27,24 +75,14 @@
       测试码：{{demoCodes}}
     </view>
   </view>
+  </block>
 
-  <view class="card section">
-    <view class="section-title">粉丝解锁功能</view>
-    <view wx:for="{{cards}}" wx:key="id" class="plan {{item.tier === 2 ? 'highlight' : ''}}">
-      <view class="plan-top">
-        <view class="plan-left">
-          <view class="plan-name">{{item.name}}</view>
-        </view>
-      </view>
-
-      <view class="modules">
-        <text wx:for="{{item.moduleNames}}" wx:key="*this" wx:for-item="m" class="module-tag">+ {{m}}</text>
-        <text wx:if="{{!item.moduleNames.length}}" class="module-tag">+ 全部功能已开放</text>
-      </view>
-    </view>
+  <view class="card hint" bindtap="goOrders">
+    <view class="hint-line">订单中心 · 查看购买与兑换记录 ›</view>
   </view>
 
   <view class="card hint">
-    <view class="hint-line">高级功能只向粉丝群体开放，兑换码由作者发放</view>
+    <view class="hint-line">高级功能只向粉丝群体开放，用户需通过官方渠道购买；作者赠送的兑换码可在「赠品兑换」中兑换</view>
+    <view class="hint-line">备注：fansplus 等于 fans+（同一档位）</view>
   </view>
 </view>

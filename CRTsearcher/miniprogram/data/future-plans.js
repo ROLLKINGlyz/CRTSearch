@@ -232,7 +232,7 @@ module.exports = {
       name: '12号线',
       color: '#D2D859',
       items: [
-        { range: '空港新城至兰花路', type: 'section', timeline: '远期规划', probability: '无', source: '', remark: ''},
+        { range: '空港新城至兰花路', type: 'section', timeline: '远期规划', probability: '无', source: '', remark: '规划或已大改'},
         { range: '兰花路至融汇大道', type: 'section', timeline: '第五期建设', probability: '较大', source: '', remark: '即10号线南延伸联络线' },
         { range: '兰花路', type: 'station', timeline: '预计第五期', probability: '较大', source: '', remark: '联络10号线' },
         { range: '汇龙路', type: 'station', timeline: '预计第五期', probability: '较大', source: '', remark: '' },
@@ -242,7 +242,17 @@ module.exports = {
         { range: '重庆理工大学', type: 'station', timeline: '预计第五期', probability: '较大', source: '', remark: '' },
         { range: '融汇大道', type: 'station', timeline: '预计第五期', probability: '较大', source: '', remark: '或为汇光路，存疑' },
         { range: '融汇大道至重庆西站', type: 'section', timeline: '远期规划', probability: '无', source: '', remark: ''},
-        { range: '华成路至福联大道', type: 'section', timeline: '远期规划', probability: '无', source: '', remark: '存疑'}
+        { range: '义渡古镇', type: 'station', timeline: '远期规划', probability: '无', source: '', remark: '' },
+        { range: '柏树村', type: 'station', timeline: '远期规划', probability: '无', source: '', remark: '' },
+        { range: '新山村', type: 'station', timeline: '远期规划', probability: '无', source: '', remark: '' },
+        { range: '东山路', type: 'station', timeline: '远期规划', probability: '无', source: '', remark: '' },
+        { range: '华成路', type: 'station', timeline: '远期规划', probability: '无', source: '', remark: '原方案过半山，已更改，田坝支线存疑，可能是为了连接中梁山车辆段' },
+        { range: '华玉路', type: 'station', timeline: '远期规划', probability: '无', source: '', remark: '' },
+        { range: '重庆西站', type: 'station', timeline: '远期规划', probability: '无', source: '', remark: '' },
+        { range: '华成路至福联大道', type: 'section', timeline: '远期规划', probability: '无', source: '', remark: '存疑'},
+        { range: '中金路', type: 'station', timeline: '远期规划', probability: '无', source: '', remark: '' },
+        { range: '田坝', type: 'station', timeline: '远期规划', probability: '无', source: '', remark: '' },
+        { range: '福联大道', type: 'station', timeline: '远期规划', probability: '无', source: '', remark: '' }
       ]
     },
     {
@@ -270,8 +280,8 @@ module.exports = {
         { range: '江北机场T3航站楼至石坪', type: 'section', timeline: '远期规划', probability: '无', source: '', remark: '15有石坪支线规划，现两江影视城至江北机场为26号线正线，未来15、26贯通'},
         { range: '石坪', type: 'station', timeline: '远期规划', probability: '无', source: '', remark: '15正线，现两江影视城至江北机场为26号线正线，未来15、26贯通' },
         { range: '两江影视城至共享核', type: 'section', timeline: '远期规划', probability: '无', source: '', remark: ''},
-        { range: '寨子路', type: 'station', timeline: '远期规划', probability: '无', source: '', remark: ''},
-        { range: '共享核', type: 'station', timeline: '远期规划', probability: '无', source: '', remark: ''}
+        { range: '寨子路', type: 'station', timeline: '远期规划', probability: '无', source: '', remark: '26号线'},
+        { range: '共享核', type: 'station', timeline: '远期规划', probability: '无', source: '', remark: '26号线'}
       ]
     },
     {
@@ -297,6 +307,17 @@ module.exports = {
       ]
     },
     {
+      id: 'cq17',
+      name: '17号线',
+      color: '#9D5CC0',
+      items: [
+        { range: '重医缙云校区至甘家岩', type: 'section', timeline: '预计第五期', probability: '较大', source: '', remark: ''},
+        { range: '重医缙云校区', type: 'station', timeline: '预计第五期', probability: '较大', source: '', remark: '站名存疑' },
+        { range: '甘家岩', type: 'station', timeline: '预计第五期', probability: '较大', source: '', remark: '' },
+        { range: '甘家岩至八字桥', type: 'section', timeline: '远期规划', probability: '无', source: '', remark: ''},
+      ]
+    },
+    {
       id: 'cq18',
       name: '18号线',
       color: '#2AD2C9',
@@ -309,7 +330,13 @@ module.exports = {
         { range: '大佛寺', type: 'station', timeline: '预计第五期', probability: '适中', source: '', remark: ''},
         { range: '鸡冠石', type: 'station', timeline: '预计第五期', probability: '适中', source: '', remark: ''},
         { range: '太平冲', type: 'station', timeline: '预计第五期', probability: '适中', source: '', remark: '4号线已预留（原11号线）'},
-        { range: '五里坪', type: 'station', timeline: '预计第五期', probability: '适中', source: '', remark: '' }
+        { range: '五里坪', type: 'station', timeline: '预计第五期', probability: '适中', source: '', remark: '' },
+        { range: '五里坪至前沿科技城', type: 'section', timeline: '远期规划', probability: '无', source: '', remark: '以下站名站点均存疑'},
+        { range: '桐桂大道', type: 'station', timeline: '远期规划', probability: '无', source: '', remark: '站点存疑' },
+        { range: '玉峰山', type: 'station', timeline: '远期规划', probability: '无', source: '', remark: '站点存疑' },
+        { range: '盛兴大道', type: 'station', timeline: '远期规划', probability: '无', source: '', remark: '站点存疑' },
+        { range: '石坪', type: 'station', timeline: '远期规划', probability: '无', source: '', remark: '站点存疑' },
+        { range: '前沿科技城', type: 'station', timeline: '远期规划', probability: '无', source: '', remark: '站点存疑' },
       ]
     },
     {
@@ -322,7 +349,21 @@ module.exports = {
         { range: '东港', type: 'station', timeline: '远期规划', probability: '较小', source: '', remark: '五期陪跑' },
         { range: '通源大道', type: 'station', timeline: '远期规划', probability: '较小', source: '', remark: '五期陪跑' },
         { range: '鹿角北至二郎', type: 'section', timeline: '预计第五期', probability: '较大', source: '', remark: ''},
-        { range: '二郎至梨树湾', type: 'section', timeline: '远期规划', probability: '无', source: '', remark: '沙区里程现在'}
+        { range: '鹿角立交', type: 'station', timeline: '预计第五期', probability: '较大', source: '', remark: '' },
+        { range: '重庆交通大学', type: 'station', timeline: '预计第五期', probability: '较大', source: '', remark: '' },
+        { range: '汇龙路', type: 'station', timeline: '预计第五期', probability: '较大', source: '', remark: '黄桷坪大桥代建' },
+        { range: '四川美术学院', type: 'station', timeline: '预计第五期', probability: '较大', source: '', remark: '黄桷坪大桥代建' },
+        { range: '锦龙路', type: 'station', timeline: '预计第五期', probability: '较大', source: '', remark: '' },
+        { range: '大堰村', type: 'station', timeline: '预计第五期', probability: '较大', source: '', remark: '' },
+        { range: '盘龙', type: 'station', timeline: '预计第五期', probability: '较大', source: '', remark: '' },
+        { range: '鹿角立交', type: 'station', timeline: '预计第五期', probability: '较大', source: '', remark: '' },
+        { range: '巴国城', type: 'station', timeline: '预计第五期', probability: '较大', source: '', remark: '' },
+        { range: '二郎', type: 'station', timeline: '预计第五期', probability: '较大', source: '', remark: '' },
+        { range: '二郎至梨树湾', type: 'section', timeline: '远期规划', probability: '无', source: '', remark: '沙区里程受限'},
+        { range: '凤西路', type: 'station', timeline: '远期规划', probability: '无', source: '', remark: '' },
+        { range: '凤鸣山', type: 'station', timeline: '远期规划', probability: '无', source: '', remark: '' },
+        { range: '高滩岩', type: 'station', timeline: '远期规划', probability: '无', source: '', remark: '' },
+        { range: '梨树湾', type: 'station', timeline: '远期规划', probability: '无', source: '', remark: '' }
       ]
     },
     {

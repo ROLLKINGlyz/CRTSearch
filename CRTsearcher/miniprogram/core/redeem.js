@@ -23,7 +23,7 @@ function normalize(code) {
 }
 
 function tierName(t) {
-  return t === 0 ? '普通用户' : t === 1 ? 'fans' : 'fans+'
+  return t === 0 ? '普通用户' : t === 1 ? 'fans' : 'fansplus'
 }
 
 function fmt(ts) {
