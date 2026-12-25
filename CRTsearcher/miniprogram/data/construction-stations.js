@@ -85,10 +85,9 @@ module.exports = {
           "type": "section",
           "from": "顺水寺公园",
           "to": "石马河立交",
-          "status": "铺轨中",
-          "progress": 63,
+          "status": "轨通",
           "remark": "",
-          "stagePercent": 70
+          "stagePercent": 100
         },
         {
           "no": "02",
@@ -231,7 +230,6 @@ module.exports = {
           "type": "station",
           "name": "飞雪寺",
           "status": "主体封顶",
-          "progress": 70,
           "remark": "",
           "stagePercent": 70
         },
@@ -240,14 +238,13 @@ module.exports = {
           "type": "section",
           "from": "飞雪寺",
           "to": "西井大道",
-          "status": "盾构",
-          "progress": 30,
+          "status": "洞通",
           "remark": "",
           "left": {
             "pct": 100
           },
           "right": {
-            "pct": 80
+            "pct": 100
           }
         },
         {
@@ -255,7 +252,6 @@ module.exports = {
           "type": "station",
           "name": "西井大道",
           "status": "主体封顶",
-          "progress": 70,
           "remark": "",
           "stagePercent": 100
         },
@@ -264,11 +260,10 @@ module.exports = {
           "type": "section",
           "from": "西井大道",
           "to": "微电园",
-          "status": "盾构",
-          "progress": 30,
-          "remark": "左线不明，右线贯通",
+          "status": "洞通",
+          "remark": "",
           "left": {
-            "pct": 80
+            "pct": 100
           },
           "right": {
             "pct": 100
@@ -279,23 +274,22 @@ module.exports = {
           "type": "station",
           "name": "微电园",
           "status": "主体建设",
-          "progress": 47,
           "remark": "",
-          "stagePercent": 60
+          "stagePercent": 80
         },
         {
           "no": "07-08",
           "type": "section",
           "from": "微电园",
           "to": "西永",
-          "status": "盾构",
+          "status": "洞通",
           "progress": 30,
-          "remark": "进度不明",
+          "remark": "",
           "left": {
-            "pct": 80
+            "pct": 100
           },
           "right": {
-            "pct": 80
+            "pct": 100
           }
         },
         {
@@ -312,14 +306,13 @@ module.exports = {
           "type": "section",
           "from": "西永",
           "to": "西永南",
-          "status": "盾构",
-          "progress": 30,
-          "remark": "双线掘进",
+          "status": "洞通",
+          "remark": "",
           "left": {
-            "pct": 70
+            "pct": 100
           },
           "right": {
-            "pct": 70
+            "pct": 100
           }
         },
         {
@@ -327,23 +320,22 @@ module.exports = {
           "type": "station",
           "name": "西永南",
           "status": "主体建设",
-          "progress": 69,
           "remark": "",
-          "stagePercent": 100
+          "stagePercent": 95
         },
         {
           "no": "09-10",
           "type": "section",
           "from": "西永南",
           "to": "中柱村",
-          "status": "盾构",
+          "status": "洞通",
           "progress": 30,
-          "remark": "左线贯通",
+          "remark": "",
           "left": {
             "pct": 100
           },
           "right": {
-            "pct": 80
+            "pct": 100
           }
         },
         {
@@ -351,9 +343,8 @@ module.exports = {
           "type": "station",
           "name": "中柱村",
           "status": "主体建设",
-          "progress": 58,
           "remark": "进度不明",
-          "stagePercent": 80
+          "stagePercent": 890
         },
         {
           "no": "10-11",
@@ -361,7 +352,6 @@ module.exports = {
           "from": "中柱村",
           "to": "童善桥",
           "status": "洞通",
-          "progress": 50,
           "remark": "",
           "left": {
             "pct": 100
@@ -374,10 +364,9 @@ module.exports = {
           "no": "11",
           "type": "station",
           "name": "童善桥",
-          "status": "主体建设",
-          "progress": 58,
+          "status": "主体封顶",
           "remark": "",
-          "stagePercent": 80
+          "stagePercent": 100
         },
         {
           "no": "11-12",
@@ -503,11 +492,10 @@ module.exports = {
           "no": "车辆段",
           "type": "depot",
           "name": "白市驿车辆段",
-          "station": "石门坝",
           "stations": ["石门坝","西城公园"],
           "status": "土建",
           "stagePercent": 50, 
-          "remark": "出入库线接石门坝和西城公园",
+          "remark": "",
         },
         {
           "no": "16-17",
@@ -570,7 +558,7 @@ module.exports = {
           "name": "新桥",
           "status": "站后装修",
           "progress": 93,
-          "remark": "",
+          "remark": "停滞",
           "stagePercent": 80
         },
         {
@@ -630,9 +618,8 @@ module.exports = {
           "type": "station",
           "name": "南坪",
           "status": "站后装修",
-          "progress": 98,
-          "remark": "预计2026年底投用",
-          "stagePercent": 95
+          "remark": "预计2027年春节前投用",
+          "stagePercent": 93
         }
       ]
     },
@@ -646,7 +633,6 @@ module.exports = {
           "type": "station",
           "name": "曾家",
           "status": "站后装修",
-          "progress": 87,
           "remark": "",
           "stagePercent": 60
         },
@@ -655,10 +641,9 @@ module.exports = {
           "type": "section",
           "from": "曾家",
           "to": "重庆城市管理职业学院",
-          "status": "热滑",
-          "progress": 78,
-          "stagePercent": 100,
-          "remark": "好像没有热滑"
+          "status": "联调联试",
+          "stagePercent": 5,
+          "remark": ""
         },
         {
           "no": "02",
@@ -674,9 +659,8 @@ module.exports = {
           "type": "section",
           "from": "重庆城市管理职业学院",
           "to": "重庆科技大学",
-          "status": "热滑",
-          "progress": 78,
-          "stagePercent": 100,
+          "status": "联调联试",
+          "stagePercent": 5,
           "remark": ""
         },
         {
@@ -693,9 +677,8 @@ module.exports = {
           "type": "section",
           "from": "重庆科技大学",
           "to": "陈家桥",
-          "status": "热滑",
-          "progress": 78,
-          "stagePercent": 100,
+          "status": "联调联试",
+          "stagePercent": 5,
           "remark": ""
         },
         {
@@ -712,7 +695,8 @@ module.exports = {
           "type": "section",
           "from": "陈家桥",
           "to": "大学城北一路",
-          "stagePercent": 100,
+          "status": "联调联试",
+          "stagePercent": 5,
           "remark": "",
         },
         {
@@ -737,8 +721,8 @@ module.exports = {
           "type": "section",
           "from": "大学城北一路",
           "to": "张家湾",
-          "status": "热滑",
-          "stagePercent": 100,
+          "status": "联调联试",
+          "stagePercent": 5,
           "remark": ""
         },
         {
@@ -755,8 +739,8 @@ module.exports = {
           "type": "section",
           "from": "张家湾",
           "to": "五云新城",
-          "status": "热滑",
-          "stagePercent": 100,
+          "status": "联调联试",
+          "stagePercent": 5,
           "remark": ""
         },
         {
@@ -772,9 +756,9 @@ module.exports = {
           "type": "section",
           "from": "五云新城",
           "to": "井口",
-          "status": "热滑",
+          "status": "联调联试",
           "remark": "",
-          "stagePercent": 100
+          "stagePercent": 5
         },
         {
           "no": "08",
@@ -793,7 +777,6 @@ module.exports = {
           "status": "土建",
           "stagePercent": 80, 
           "remark": "预计2027年接车",
-          "accessLine": "重光立交"
         }
       ]
     },
@@ -945,24 +928,22 @@ module.exports = {
           "type": "section",
           "from": "双龙村",
           "to": "金凤北",
-          "status": "暗挖",
-          "progress": 30,
-          "remark": "预计年底洞通",
+          "status": "洞通",
+          "remark": "",
           "left": {
-            "pct": 95
+            "pct": 100
           },
           "right": {
-            "pct": 95
+            "pct": 100
           }
         },
         {
           "no": "07",
           "type": "station",
           "name": "金凤北",
-          "status": "主体建设",
-          "progress": 64,
-          "remark": "预计年底封顶",
-          "stagePercent": 90
+          "status": "主体封顶",
+          "remark": "",
+          "stagePercent": 100
         },
         {
           "no": "07-08",
@@ -1017,14 +998,13 @@ module.exports = {
           "type": "section",
           "from": "斑竹林",
           "to": "石家院子",
-          "status": "暗挖+明挖",
-          "progress": 30,
-          "remark": "预计年底洞通",
+          "status": "洞通",
+          "remark": "",
           "left": {
-            "pct": 95
+            "pct": 100
           },
           "right": {
-            "pct": 95
+            "pct": 100
           }
         },
         {
@@ -1152,10 +1132,10 @@ module.exports = {
           "progress": 30,
           "remark": "双线掘进",
           "left": {
-            "pct": 60
+            "pct": 75
           },
           "right": {
-            "pct": 60
+            "pct": 75
           }
         },
         {
@@ -1356,7 +1336,6 @@ module.exports = {
           "type": "station",
           "name": "茶涪路",
           "status": "站后装修",
-          "progress": 84,
           "stagePercent": 85,
           "remark": ""
         },
@@ -1366,7 +1345,6 @@ module.exports = {
           "from": "茶涪路",
           "to": "迎龙",
           "status": "联调联试",
-          "progress": 86,
           "stagePercent": 80,
           "remark": ""
         },
@@ -1394,7 +1372,6 @@ module.exports = {
           "type": "station",
           "name": "商贸城北",
           "status": "站后装修",
-          "progress": 84,
           "stagePercent": 85,
           "remark": ""
         },
@@ -1632,10 +1609,10 @@ module.exports = {
           "progress": 30,
           "remark": "区间风井至重庆站盾构双区间",
           "left": {
-            "pct": 60
+            "pct": 75
           },
           "right": {
-            "pct": 60
+            "pct": 75
           }
         },
         {
@@ -1643,7 +1620,6 @@ module.exports = {
           "type": "station",
           "name": "南滨路",
           "status": "主体封顶",
-          "progress": 70,
           "remark": "",
           "stagePercent": 100
         },
@@ -1676,11 +1652,10 @@ module.exports = {
           "type": "section",
           "from": "南坪",
           "to": "广福",
-          "status": "盾构",
-          "progress": 30,
-          "remark": "左线85%，右线洞通",
+          "status": "洞通",
+          "remark": "",
           "left": {
-            "pct": 85
+            "pct": 100
           },
           "right": {
             "pct": 100
@@ -1691,7 +1666,6 @@ module.exports = {
           "type": "station",
           "name": "广福",
           "status": "主体封顶",
-          "progress": 70,
           "remark": "原广福大道",
           "stagePercent": 100
         },
@@ -1701,7 +1675,6 @@ module.exports = {
           "from": "广福",
           "to": "重庆东站",
           "status": "洞通",
-          "progress": 50,
           "remark": "",
           "left": {
             "pct": 100
@@ -1715,7 +1688,6 @@ module.exports = {
           "type": "station",
           "name": "重庆东站",
           "status": "站后装修",
-          "progress": 93,
           "remark": "重庆东站枢纽代建",
           "stagePercent": 80
         },
@@ -1726,12 +1698,12 @@ module.exports = {
           "to": "惠民",
           "status": "暗挖",
           "progress": 30,
-          "remark": "隧道进度70%",
+          "remark": "",
           "left": {
-            "pct": 70
+            "pct": 75
           },
           "right": {
-            "pct": 70
+            "pct": 75
           }
         },
          {
@@ -1748,7 +1720,6 @@ module.exports = {
           "type": "station",
           "name": "惠民",
           "status": "主体建设",
-          "progress": 53,
           "remark": "",
           "stagePercent": 70
         }
@@ -1978,7 +1949,6 @@ module.exports = {
           "status": "前期",
           "progress": 10,
           "remark": "",
-          "accessLine": ""
         }
       ]
     },

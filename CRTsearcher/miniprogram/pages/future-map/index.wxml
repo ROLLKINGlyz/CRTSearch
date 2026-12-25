@@ -159,12 +159,12 @@
           </view>
         </block>
 
-        <!-- 4. 公交换乘：fans+ -->
+        <!-- 4. 公交换乘：fansplus -->
         <view class="panel-section">
-          <view class="section-title">🚌 公交换乘 <text class="fansplus-badge">fans+</text></view>
+          <view class="section-title">🚌 公交换乘 <text class="fansplus-badge">fansplus</text></view>
 
           <view wx:if="{{selectedStation.busLocked}}" class="locked-hint" bindtap="goRecharge">
-            <text>公交换乘为 fans+ 粉丝解锁功能</text>
+            <text>公交换乘为 fansplus 粉丝解锁功能</text>
             <text class="locked-arrow">粉丝解锁 ›</text>
           </view>
           <block wx:elif="{{selectedStation.busInfo.length > 0}}">

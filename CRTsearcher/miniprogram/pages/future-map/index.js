@@ -628,7 +628,7 @@ Page({
         })
       }
 
-      // 4. 查公交换乘（fans+）
+      // 4. 查公交换乘（fansplus）
       const busInfo = this.getBusInfo(s.name, sNameClean)
 
       const level = tier.getEffectiveTier()
@@ -645,7 +645,7 @@ Page({
           // 历史开通与远期站点：fans 及以上
           historyLocked: level < 1,
           futureLocked: level < 1,
-          // 公交换乘：fans+
+          // 公交换乘：fansplus
           busLocked: level < 2,
         },
       })

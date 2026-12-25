@@ -1,6 +1,6 @@
 // 自动生成，请勿手改；重新生成：python tools/build_line_info.py
 module.exports = {
-  "updatedAt": "2026-12-07",
+  "updatedAt": "2026-12-21",
   "note": "线路信息（色值 / 车型 / 开通状态）：由 tools/build_line_info.py 生成",
   "lines": [
     {

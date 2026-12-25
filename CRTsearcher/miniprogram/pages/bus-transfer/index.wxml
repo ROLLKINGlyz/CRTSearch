@@ -1,10 +1,10 @@
 <view class="page">
-  <!-- 未解锁：fans+ -->
+  <!-- 未解锁：fansplus -->
   <block wx:if="{{locked}}">
     <view class="card lock-card">
       <view class="lock-icon">🚌</view>
       <view class="lock-title">公交换乘信息</view>
-      <view class="lock-desc">地铁站周边可换乘的公交站与线路（fans+ 粉丝解锁）。</view>
+      <view class="lock-desc">地铁站周边可换乘的公交站与线路（fansplus 粉丝解锁）。</view>
       <button class="btn lock-btn" bindtap="goRecharge">查看解锁方式</button>
     </view>
   </block>

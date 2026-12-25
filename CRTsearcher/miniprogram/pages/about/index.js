@@ -22,7 +22,8 @@ Page({
     desc: '一个由红薯@藏在银河里的喵喵与@CR-Lyc维护的查询工具，可查询重庆轨道交通在建、远期与票价信息。',
     // ★ 配置两张二维码的路径和对应说明
     qrcodes: [
-      { url: '/assets/group-qrcode.png', label: 'CR-Lyc公众号' }
+      { url: '/assets/group-qrcode.png', label: 'CR-Lyc公众号' },
+      { url: '/assets/author-qrcode.png', label: '喵喵联系方式' },
     ],
     appVersion: '',
     sync: {

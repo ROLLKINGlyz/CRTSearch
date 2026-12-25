@@ -32,6 +32,16 @@
 
   <view class="empty" wx:if="{{!modules.length}}">加载中…（若长时间空白请看控制台报错）</view>
 
+  <!-- 订单中心 -->
+  <view class="about-bar" bindtap="goOrders">
+    <view class="about-avatar">🧾</view>
+    <view class="about-text">
+      <view class="about-title">订单中心</view>
+      <view class="about-desc">查看购买记录与兑换记录</view>
+    </view>
+    <view class="about-arrow">›</view>
+  </view>
+
   <!-- 关于作者：长条小卡片 -->
   <view class="about-bar" bindtap="goAbout">
     <view class="about-avatar">👤</view>
